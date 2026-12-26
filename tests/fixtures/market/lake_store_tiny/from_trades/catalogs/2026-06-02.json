@@ -1,0 +1,536 @@
+{
+ "datasets": {
+  "contexts": {
+   "coins": {
+    "AAA": [
+     "2026-05-30",
+     "2026-06-01"
+    ],
+    "BBB": [
+     "2026-05-30",
+     "2026-06-01"
+    ]
+   },
+   "files": {
+    "2026-05-30": [
+     5071,
+     "d1253bdfcf3b7beda39c824cd983080c3a68c4cdb873d85575cf1c5604e1cd65",
+     3
+    ],
+    "2026-05-31": [
+     4894,
+     "43d2635ad2e8b6b4a5b01183b6943624a59d8e5c7b89a7b8792a19156b3e6ac4",
+     1
+    ],
+    "2026-06-01": [
+     5048,
+     "ae6cf806e00c071b1af2b362a5365a40105845587902f3da787426528b1b9159",
+     2
+    ]
+   },
+   "gaps": [],
+   "notes": [],
+   "short_days": [
+    {
+     "day": "2026-05-30",
+     "minutes": 2
+    },
+    {
+     "day": "2026-05-31",
+     "minutes": 1
+    },
+    {
+     "day": "2026-06-01",
+     "minutes": 1
+    }
+   ]
+  },
+  "contexts_1d": {
+   "coins": {
+    "AAA": [
+     "2026-05-30",
+     "2026-06-01"
+    ],
+    "BBB": [
+     "2026-05-30",
+     "2026-06-01"
+    ]
+   },
+   "files": {
+    "2026-05-30": [
+     8890,
+     "78e742312548ce63f3a3b848bcff6d2d62102e00e15bf4a9d192e558c1fe9e44",
+     2
+    ],
+    "2026-05-31": [
+     8674,
+     "b55054296803d6a17db3024206b2a5f4f8d89a32517dc4b2a40fc3cc5b2b6842",
+     1
+    ],
+    "2026-06-01": [
+     8890,
+     "bed9c9e39fe83b9981f0d1afb162963b3886de791c3e83d2fd881f0d78419308",
+     2
+    ]
+   },
+   "gaps": [],
+   "notes": [],
+   "short_days": [
+    {
+     "day": "2026-05-30",
+     "minutes": 2
+    },
+    {
+     "day": "2026-05-31",
+     "minutes": 1
+    },
+    {
+     "day": "2026-06-01",
+     "minutes": 1
+    }
+   ]
+  },
+  "contexts_1h": {
+   "coins": {
+    "AAA": [
+     "2026-05-30",
+     "2026-06-01"
+    ],
+    "BBB": [
+     "2026-05-30",
+     "2026-06-01"
+    ]
+   },
+   "files": {
+    "2026-05-30": [
+     8890,
+     "239c768d7899f7a1bc114324fe0671db4c4585d37299d67b5a9330fc93c8c546",
+     2
+    ],
+    "2026-05-31": [
+     8674,
+     "88d915d5883090ba928f1eb841a9793900ab22c1999d33ac8a16e1ef8e4b6ff4",
+     1
+    ],
+    "2026-06-01": [
+     8890,
+     "dddd5c501379681a956d8f888a1e537d4dddfc7f74a787f28e3100a80a13059a",
+     2
+    ]
+   },
+   "gaps": [],
+   "notes": [],
+   "short_days": [
+    {
+     "day": "2026-05-30",
+     "minutes": 2
+    },
+    {
+     "day": "2026-05-31",
+     "minutes": 1
+    },
+    {
+     "day": "2026-06-01",
+     "minutes": 1
+    }
+   ]
+  },
+  "funding": {
+   "coins": {
+    "AAA": [
+     "2026-05-31",
+     "2026-06-01"
+    ]
+   },
+   "files": {
+    "2026-05-31": [
+     2161,
+     "a43ebd77d218e241cfd1b87406d24226c5510512c2f3d95d45ceacb9006fc94b",
+     1
+    ],
+    "2026-06-01": [
+     2179,
+     "32714bf3a07c383c68c9046cd4ed8752b14c74ef1244580825cc2b40444793fe",
+     2
+    ]
+   },
+   "gaps": [],
+   "notes": [],
+   "short_days": []
+  },
+  "klines_15m": {
+   "coins": {
+    "AAA": [
+     "2026-05-30",
+     "2026-06-01"
+    ],
+    "BBB": [
+     "2026-05-30",
+     "2026-05-30"
+    ]
+   },
+   "files": {
+    "2026-05-30": [
+     5710,
+     "7c3d6f5eb2a5f0422e8a8820cbec678c0f6d422d6db8be425c65530007b941fd",
+     108
+    ],
+    "2026-05-31": [
+     5563,
+     "0a4e00807f1aa622429ebef4947497ed353777714eb6d3e0698786f591cf141b",
+     96
+    ],
+    "2026-06-01": [
+     5558,
+     "55e213f33b82fad05e9cf1773509adb09406e649c6d9e0fba2cb9dbfad50d1de",
+     96
+    ]
+   },
+   "gaps": [
+    [
+     "2026-05-31T12:00:10Z",
+     "2026-05-31T12:00:20Z",
+     "seam"
+    ],
+    [
+     "2026-06-01T05:55:00Z",
+     "2026-06-01T06:00:00Z",
+     "seam"
+    ]
+   ],
+   "notes": [
+    "gaps lists the stretches of more than 200000 s with no trade in any coin in the sources, each [start, end, cause]: \"halt\" when the chain paused (no trade happened), \"hole\" or \"seam\" when trades happened that the sources lack (\"seam\": where the source changes format); a halt's minutes have rows with zero volume at the previous close, a hole's or a seam's have none, and bars that span one are partial"
+   ],
+   "short_days": []
+  },
+  "klines_1d": {
+   "coins": {
+    "AAA": [
+     "2026-05-30",
+     "2026-06-01"
+    ],
+    "BBB": [
+     "2026-05-30",
+     "2026-05-30"
+    ]
+   },
+   "files": {
+    "2026-05-30": [
+     5364,
+     "685b98d2a9ee17d8f0a4360ac49d39983b97fa75e30963240b1a1fbf4649eb07",
+     2
+    ],
+    "2026-05-31": [
+     5209,
+     "0e3f8fb3ac8c716da9b332d85e91f3d645d5ebaf86430d056c972cbb21100035",
+     1
+    ],
+    "2026-06-01": [
+     5209,
+     "5689149c3cf43657b5b1f43451ce722eb0b9dd94fbad3f6879ee9a75613d9ab3",
+     1
+    ]
+   },
+   "gaps": [
+    [
+     "2026-05-31T12:00:10Z",
+     "2026-05-31T12:00:20Z",
+     "seam"
+    ],
+    [
+     "2026-06-01T05:55:00Z",
+     "2026-06-01T06:00:00Z",
+     "seam"
+    ]
+   ],
+   "notes": [
+    "gaps lists the stretches of more than 200000 s with no trade in any coin in the sources, each [start, end, cause]: \"halt\" when the chain paused (no trade happened), \"hole\" or \"seam\" when trades happened that the sources lack (\"seam\": where the source changes format); a halt's minutes have rows with zero volume at the previous close, a hole's or a seam's have none, and bars that span one are partial"
+   ],
+   "short_days": []
+  },
+  "klines_1h": {
+   "coins": {
+    "AAA": [
+     "2026-05-30",
+     "2026-06-01"
+    ],
+    "BBB": [
+     "2026-05-30",
+     "2026-05-30"
+    ]
+   },
+   "files": {
+    "2026-05-30": [
+     5601,
+     "be2f0ac484a183ace4f0004c02e08024405a69e8939f06662d1c226e5433fe6c",
+     27
+    ],
+    "2026-05-31": [
+     5428,
+     "32f2c79dde5a3807b707a89e41fd59cccabf6dfb9836b5722c16db799558bfbb",
+     24
+    ],
+    "2026-06-01": [
+     5431,
+     "a24aaf99722bde32a834823347e48f5d0a3c5b5ccbf9707ff5d83038b0b1450d",
+     24
+    ]
+   },
+   "gaps": [
+    [
+     "2026-05-31T12:00:10Z",
+     "2026-05-31T12:00:20Z",
+     "seam"
+    ],
+    [
+     "2026-06-01T05:55:00Z",
+     "2026-06-01T06:00:00Z",
+     "seam"
+    ]
+   ],
+   "notes": [
+    "gaps lists the stretches of more than 200000 s with no trade in any coin in the sources, each [start, end, cause]: \"halt\" when the chain paused (no trade happened), \"hole\" or \"seam\" when trades happened that the sources lack (\"seam\": where the source changes format); a halt's minutes have rows with zero volume at the previous close, a hole's or a seam's have none, and bars that span one are partial"
+   ],
+   "short_days": []
+  },
+  "klines_1m": {
+   "coins": {
+    "AAA": [
+     "2026-05-30",
+     "2026-06-01"
+    ],
+    "BBB": [
+     "2026-05-30",
+     "2026-05-30"
+    ]
+   },
+   "files": {
+    "2026-05-30": [
+     5891,
+     "365ec890cc5b0591176ee61d3c8559c5f726c1859c1513c250a9f5eb6f808a27",
+     1620
+    ],
+    "2026-05-31": [
+     5615,
+     "8fb2afd296171ea15739c2776fa9998a02937c23d3d6ae1460c398f2be5ba3a6",
+     1440
+    ],
+    "2026-06-01": [
+     5648,
+     "b7c00b693291b480841b4050769df11ec885a00a6c27d6ee3cc184dc84747ee4",
+     1436
+    ]
+   },
+   "gaps": [
+    [
+     "2026-05-31T12:00:10Z",
+     "2026-05-31T12:00:20Z",
+     "seam"
+    ],
+    [
+     "2026-06-01T05:55:00Z",
+     "2026-06-01T06:00:00Z",
+     "seam"
+    ]
+   ],
+   "notes": [
+    "gaps lists the stretches of more than 200000 s with no trade in any coin in the sources, each [start, end, cause]: \"halt\" when the chain paused (no trade happened), \"hole\" or \"seam\" when trades happened that the sources lack (\"seam\": where the source changes format); a halt's minutes have rows with zero volume at the previous close, a hole's or a seam's have none, and bars that span one are partial"
+   ],
+   "short_days": []
+  },
+  "klines_4h": {
+   "coins": {
+    "AAA": [
+     "2026-05-30",
+     "2026-06-01"
+    ],
+    "BBB": [
+     "2026-05-30",
+     "2026-05-30"
+    ]
+   },
+   "files": {
+    "2026-05-30": [
+     5513,
+     "4a393deb9b8c7a4f077afa16440f052a1b3ac3fc943012514e1e40cb896c61e5",
+     8
+    ],
+    "2026-05-31": [
+     5379,
+     "871cd1618e3e4c01643cc65a18642102cb8d14cf5ca930910201574af2a0bcfd",
+     6
+    ],
+    "2026-06-01": [
+     5362,
+     "f120e2af790006b5a0b40d12776afc4fc9d0c7567fafb562abc8515e2e952eb8",
+     6
+    ]
+   },
+   "gaps": [
+    [
+     "2026-05-31T12:00:10Z",
+     "2026-05-31T12:00:20Z",
+     "seam"
+    ],
+    [
+     "2026-06-01T05:55:00Z",
+     "2026-06-01T06:00:00Z",
+     "seam"
+    ]
+   ],
+   "notes": [
+    "gaps lists the stretches of more than 200000 s with no trade in any coin in the sources, each [start, end, cause]: \"halt\" when the chain paused (no trade happened), \"hole\" or \"seam\" when trades happened that the sources lack (\"seam\": where the source changes format); a halt's minutes have rows with zero volume at the previous close, a hole's or a seam's have none, and bars that span one are partial"
+   ],
+   "short_days": []
+  },
+  "klines_5m": {
+   "coins": {
+    "AAA": [
+     "2026-05-30",
+     "2026-06-01"
+    ],
+    "BBB": [
+     "2026-05-30",
+     "2026-05-30"
+    ]
+   },
+   "files": {
+    "2026-05-30": [
+     5724,
+     "a5db8121f94589e70fde6957a900aca2819663174b9cf5288b0216ab46c0234e",
+     324
+    ],
+    "2026-05-31": [
+     5603,
+     "3ffa74db6ed65325824a4ae55bcb33d19850f087f497b8dbeb3a268edcd7ee05",
+     288
+    ],
+    "2026-06-01": [
+     5612,
+     "153c97c1c90da5c779c31949997d38690e06ee7ff941a9955093a84445f2304b",
+     288
+    ]
+   },
+   "gaps": [
+    [
+     "2026-05-31T12:00:10Z",
+     "2026-05-31T12:00:20Z",
+     "seam"
+    ],
+    [
+     "2026-06-01T05:55:00Z",
+     "2026-06-01T06:00:00Z",
+     "seam"
+    ]
+   ],
+   "notes": [
+    "gaps lists the stretches of more than 200000 s with no trade in any coin in the sources, each [start, end, cause]: \"halt\" when the chain paused (no trade happened), \"hole\" or \"seam\" when trades happened that the sources lack (\"seam\": where the source changes format); a halt's minutes have rows with zero volume at the previous close, a hole's or a seam's have none, and bars that span one are partial"
+   ],
+   "short_days": []
+  },
+  "positioning": {
+   "coins": {
+    "AAA": [
+     "2026-06-01",
+     "2026-06-01"
+    ],
+    "BBB": [
+     "2026-06-01",
+     "2026-06-01"
+    ]
+   },
+   "files": {
+    "2026-06-01": [
+     4225,
+     "d9af1f3497203b9a6be7302f3fe0513c2ec20f631975da027b1bc56dbfee4024",
+     2
+    ]
+   },
+   "gaps": [],
+   "notes": [],
+   "short_days": []
+  },
+  "trades": {
+   "coins": {
+    "AAA": [
+     "2026-05-30",
+     "2026-06-01"
+    ],
+    "BBB": [
+     "2026-05-30",
+     "2026-05-30"
+    ]
+   },
+   "files": {
+    "2026-05-30": [
+     3389,
+     "770979d035bb5304e030b1325bcf041dde98f9c1c34bd40de62f86eec5c9300e",
+     5
+    ],
+    "2026-05-31": [
+     3421,
+     "3fd193f93442622987023183daf5ae2b9c6b8028a56f06e5453a36ca5ba8f407",
+     3
+    ],
+    "2026-06-01": [
+     3432,
+     "5b1246c5e373cc24b15c2faf3a4b8157ee9c4239148d34ac5eb8f7f09cf9e9ab",
+     3
+    ]
+   },
+   "gaps": [
+    [
+     "2026-05-31T12:00:10Z",
+     "2026-05-31T12:00:20Z",
+     "seam"
+    ],
+    [
+     "2026-06-01T05:55:00Z",
+     "2026-06-01T06:00:00Z",
+     "seam"
+    ]
+   ],
+   "notes": [
+    "before 2026-05-31T12:00:20Z the source has no trade id and no builder flag: tid and builder are empty",
+    "from 2026-05-31T12:00:20Z to 2026-06-01T06:00:00Z the source has no TWAP flag: twap is empty",
+    "gaps lists the stretches of more than 200000 s with no trade in any coin in the sources, each [start, end, cause]: \"halt\" when the chain paused (no trade happened), \"hole\" or \"seam\" when trades happened that the sources lack (\"seam\": where the source changes format)"
+   ],
+   "short_days": []
+  },
+  "universe": {
+   "coins": {
+    "all": [
+     "2026-05-30",
+     "2026-06-01"
+    ]
+   },
+   "files": {
+    "2026-05-30": [
+     2551,
+     "9650bc0280d27439707c4ca3f66cf090d2f7b75a6c6098b4f2d52c00712d8cd6",
+     2
+    ],
+    "2026-05-31": [
+     2558,
+     "1c7100f070171d5f71973809e7807395faee24d890b28ff969b205f8a936e291",
+     2
+    ],
+    "2026-06-01": [
+     2722,
+     "e24bfd5d252bd253de75709fc15bddbd5ac9a03dc499af92f8c46f03e9f1f56a",
+     2
+    ]
+   },
+   "gaps": [],
+   "notes": [
+    "sz_decimals and max_leverage are today's values (POST /info {\"type\": \"meta\"})"
+   ],
+   "short_days": []
+  }
+ },
+ "end": "2026-06-02",
+ "format": "ow-hl-lakecatalog-1",
+ "previous": null,
+ "store": "hyperliquid-bulk-test-v1",
+ "valid_from": null
+}

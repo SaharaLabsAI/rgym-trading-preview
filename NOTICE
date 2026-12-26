@@ -1,0 +1,81 @@
+rgym-trading-preview
+Copyright 2026 Sahara AI
+
+This product is licensed under the Apache License, Version 2.0 (the "License"); see the LICENSE file. Unless
+required by applicable law or agreed to in writing, software distributed under the License is distributed on an
+"AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+
+
+The data, which the License does not cover
+------------------------------------------
+
+The data that the package's environments download is not part of this repository. It is published in three
+Hugging Face dataset repositories and keeps the terms of its sources, described on each repository's dataset card
+(copies in src/rgym_trading_preview/datasets/cards/):
+
+- SaharaAI-ML/rgym-hyperliquid: Hyperliquid market data, read from Hyperliquid's public S3 buckets
+  (hyperliquid-archive, hl-mainnet-node-data) and its public info API (api.hyperliquid.xyz/info). Hyperliquid
+  states no licence for them.
+
+  Data: Hydromancer Reservoir (reservoir.hydromancer.xyz), CC BY 4.0,
+  https://creativecommons.org/licenses/by/4.0/
+  The rows taken from it are minute order books, converted to Hyperliquid's l2Book row format and placed where
+  Hyperliquid's own recorded book is more than 30 seconds old, and fills of blocks missing from Hyperliquid's fills
+  archive, converted to the row format of Hyperliquid's fills by block. This copy is not Hydromancer's official
+  source. No restriction is added to those rows.
+
+- SaharaAI-ML/rgym-news-gdelt: headlines from the GDELT Project, https://www.gdeltproject.org/
+  (GDELT 3.0 Article List, English rows). The headlines and descriptions are the publishers' own text.
+
+- SaharaAI-ML/rgym-news-bwenews: posts of the Telegram channel BWEnews, read from the channel's public preview pages
+  on Telegram. Telegram's terms apply to data taken from its platform.
+
+Test fixtures: tests/fixtures/news/gdelt/ holds rows of the GDELT Project's Article List
+(https://www.gdeltproject.org/); tests/fixtures/market/live/replies.json holds reply shapes of Hyperliquid's public
+info API. The other fixtures are made up.
+
+Article text that the news environment shows during a run is fetched from the Internet Archive (web.archive.org)
+at that time; none of it is stored in this repository or in the datasets.
+
+
+Third-party components in this package's images
+-----------------------------------------------
+
+rgym builds this package's four images on your machine from the recipes in src/rgym_trading_preview/; none is
+published. They contain the software below, which this repository does not hold: each build downloads it. Each image
+carries the licence texts of every Python package its build installs or changes with pip, one folder per package
+under /usr/share/licenses/ with a SOURCE file that names the version (copied from the package's own .dist-info folder
+by licences.py, beside each Dockerfile); Debian's packages keep theirs in /usr/share/doc/<package>/copyright.
+
+The market environment's image (envs/hyperliquid-market/), on rgym's core image
+    pyarrow 26.0.0, Apache License, Version 2.0, with its own NOTICE; orjson 3.13.0, Mozilla Public License 2.0
+    and, at your option, Apache License, Version 2.0, or MIT License.
+
+The news environment's image (envs/news/), on rgym's core image
+    tantivy 0.26.0, MIT License; trafilatura 2.0.0, Apache License, Version 2.0, with the packages it depends on, as
+    envs/news/requirements.txt pins them: courlan, htmldate and tzdata (Apache License, Version 2.0); regex (Apache
+    License, Version 2.0, and CNRI-Python); python-dateutil (Apache License, Version 2.0, and BSD 3-Clause License);
+    babel, dateparser, lxml and lxml-html-clean (BSD 3-Clause License); justext (BSD 2-Clause License);
+    charset-normalizer, pytz, six, tzlocal and urllib3 (MIT License); certifi (Mozilla Public License 2.0); tld
+    (Mozilla Public License 1.1, GNU GPL 2.0 only, or GNU LGPL 2.1 or later, at your option).
+
+The task's agent layer (tasks/trading/agent/), on the harness image a run uses
+    From PyPI: hyperliquid-python-sdk 0.24.0, MIT License, with the packages pip installs for it (eth-account,
+    eth-utils, msgpack, requests, websocket-client and their own dependencies), each under its own licence;
+    pyarrow 17.0.0, Apache License, Version 2.0; the exact versions of all of them are in
+    tasks/trading/agent/constraints.txt. From Debian: numpy, pandas, scipy, requests and jq, with their dependencies.
+
+The grader's image (tasks/trading/grader/)
+    The official Python 3.12 image (python:3.12-slim, pinned by digest), Python Software Foundation License
+    Version 2; zstandard 0.25.0, BSD 3-Clause License; orjson 3.13.0, as above.
+
+rgym's own images, which this package's images start from (rgym's core image, its agent base image and its harness
+images), are described in rgym's NOTICE. A package's licence files may name further code it bundles: pyarrow's and
+lxml's list theirs, and the Rust-built wheels (orjson, tantivy) carry a bill of materials of their crates, which is
+copied beside their licences.
+
+Not carried. The texts of native code compiled into a binary wheel are in an image only as far as that wheel carries
+them. Two such gaps are known: zstandard, in the grader's image, compiles in the zstd library (Meta Platforms, Inc.
+and affiliates; BSD 3-Clause License or GNU GPL 2.0, at your option), but its wheel holds python-zstandard's own
+licence alone, so the zstd library's text is not in the image; and the crates that orjson's and tantivy's bills of
+materials list are named there, but their licence texts are not in the images.

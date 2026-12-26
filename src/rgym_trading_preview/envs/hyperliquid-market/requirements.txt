@@ -1,0 +1,23 @@
+# The market environment's own Python packages, installed by the Dockerfile on top of rgym's core image:
+#
+#     pip install --no-cache-dir -r requirements.txt && pip check
+#
+#   pyarrow   the data lake: hl_lakestore.py reads its Parquet files, and market_env.py writes the /v2 replies as
+#             Parquet, Arrow IPC or CSV. This version needs no other package: no numpy, no pandas
+#   orjson    hl_store.py parses the market data's rows with it when it is installed, and with the standard library's
+#             json otherwise, giving the same values; it makes the paper exchange's catch-up faster. The task's
+#             grader image pins the same version (tasks/trading/grader/Dockerfile)
+# Everything else the environment imports comes with the core image: rgym itself, aiohttp and zstandard.
+#
+# Every pin is a release at least two weeks old: uploaded to PyPI on or before 2026-10-31 (checked 2026-12-06). The
+# set is what `uv pip compile --exclude-newer 2026-11-01T00:00:00Z --only-binary :all: --python-version 3.12` gives for
+# `pyarrow>=17` and `orjson`, the same for x86_64-manylinux_2_28 and aarch64-manylinux_2_28: neither package needs
+# another. Checked on 2026-12-06 in a clean Python 3.12 venv of rgym's own dependencies, these two pins and pytest, with
+# no numpy: the market environment's unit tests (tests/unit/market) pass. Against the core image's own packages the
+# check is the image build itself: the Dockerfile runs `pip check` after the install, so a conflict with a package of
+# the core image fails the build.
+#
+# Licences (package metadata): pyarrow Apache-2.0; orjson MPL-2.0 AND (Apache-2.0 OR MIT).
+
+orjson==3.13.0
+pyarrow==26.0.0

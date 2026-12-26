@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "files": [
+  {
+   "path": "README.txt",
+   "size": 2536,
+   "sha256": "00d80447109ca9c0b1de29533a007b4ada8e6b8bd5fa4422d87fcf4864372c59"
+  },
+  {
+   "path": "bwenews.jsonl",
+   "size": 594105,
+   "sha256": "d6a250e5903456f961b5f40c5a317e4c733c47297bf12b2203bcdd4c0bc5857f"
+  }
+ ],
+ "bytes": 596641,
+ "count": 2,
+ "digest": "d050ef88c16996f368ad47d4b28a8dfcbfbf5ad4c8e65e482c87512964c1ebc1",
+ "note": "BWEnews posts with Telegram time in [2026-01-01, 2026-11-16); README.txt in the artifact"
+}

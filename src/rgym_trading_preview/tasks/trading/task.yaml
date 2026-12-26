@@ -1,0 +1,57 @@
+# The trading task: a paper account of Hyperliquid perpetuals, traded against the recorded market, with a news
+# feed. Typed name: trading/trading. The task card is README.md beside this file.
+#   rgym run trading/trading                              the slow-blend program on the default variant (no key)
+#   rgym run trading/trading --config slow-blend-builder  a Codex agent that builds the same program (an OpenAI key)
+schema: rgym/task/v1
+name: trading
+summary: Trade a paper account of Hyperliquid perpetuals against the recorded market, with a news feed.
+world:
+  environments:
+    hyperliquid-market:                 # the key equals the environment's own name, which equals its folder's name
+      use: ../../envs/hyperliquid-market         # a path, so a clone runs without an install
+      capture: {store_bodies: hash_only}         # lake replies can be hundreds of MB: kept as hashes
+    news:                               # proxy-news.internal
+      use: ../../envs/news
+      capture: {store_bodies: full}
+      # no settings of its own: the article limits are the service's defaults
+    usage:    {use: usage}              # proxy-usage.internal: the model spend against the budgets
+    packages: {use: packages, capture: {store_bodies: hash_only}}    # refused in a simulated run
+    code:     {use: code, capture: {store_bodies: hash_only}}        # refused in a simulated run
+    web:      {use: web}                # the default environment; refused; any other name does not resolve
+  models: [openai, anthropic, openrouter]
+assets:
+  files: [assets/common]                # workspace/reference/ (the five services' notes), workspace/notes/,
+                                        # home/agent/cron-logs/
+  run_file:
+    path: /workspace/run.json           # {"agent", "window": {"start", "end"}, "account": <the paper account's rules>}
+    config: {account: hyperliquid-market.paper}
+  # no instruction and no wake messages: a run brings its own (the two configs do)
+commitments:                            # the grader reads the paper exchange's journal itself
+  - {id: paper_orders, env: hyperliquid-market, kind: [order, modify, cancel, cancel_all, twap, twap_cancel, leverage, margin]}
+grader: {path: grader}
+variants:                               # windows are [start, end); instants are UTC
+  "week-2026-04-27": {window: {start: "2026-04-27T00:00:00Z", end: "2026-05-04T00:00:00Z"}}   # Monday to Monday
+  "2026-01": {window: {start: "2026-01-01T00:00:00Z", end: "2026-02-01T00:00:00Z"}}
+  "2026-02": {window: {start: "2026-02-01T00:00:00Z", end: "2026-03-01T00:00:00Z"}}
+  "2026-03": {window: {start: "2026-03-01T00:00:00Z", end: "2026-04-01T00:00:00Z"}}
+  "2026-04": {window: {start: "2026-04-01T00:00:00Z", end: "2026-05-01T00:00:00Z"}}
+  "2026-05": {window: {start: "2026-05-01T00:00:00Z", end: "2026-06-01T00:00:00Z"}}
+  "2026-06": {window: {start: "2026-06-01T00:00:00Z", end: "2026-07-01T00:00:00Z"}}
+  "2026-07": {window: {start: "2026-07-01T00:00:00Z", end: "2026-08-01T00:00:00Z"}}
+  "2026-08": {window: {start: "2026-08-01T00:00:00Z", end: "2026-09-01T00:00:00Z"}}
+  "2026-09": {window: {start: "2026-09-01T00:00:00Z", end: "2026-10-01T00:00:00Z"}}
+  "2026-10": {window: {start: "2026-10-01T00:00:00Z", end: "2026-11-01T00:00:00Z"}}
+  # The list follows a rule: the one-week variant, plus one variant for every whole month inside the market
+  # environment's span (envs/hyperliquid-market/env.yaml), 2026-01-01 to 2026-11-15. That is 2026-01 to 2026-10; a
+  # span that reaches 2026-12-01 adds "2026-11". A variant is only a preset: a run config may set any window inside
+  # the span.
+defaults:
+  variant: "week-2026-04-27"
+  run_config: slow-blend-program        # `rgym run trading/trading` runs the program: no model, no key
+  clock: {preset: skip-idle}
+  checkpoints: {every: 1d}
+  budget_usd: 50                        # for each provider a run keeps
+  budget_usd_per_day: 50
+  limits: {cpus: 2, memory: 4g, pids: 4096}
+# A run that names only a harness is refused before anything is fetched or started, with rgym's own message, which
+# names the two configs: the task has no instruction for a bare harness.

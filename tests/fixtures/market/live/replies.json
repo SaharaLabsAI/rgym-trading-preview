@@ -1,0 +1,509 @@
+{
+ "_about": {
+  "source": "reply shapes of api.hyperliquid.xyz/info, recorded 2026-10 and trimmed to a few entries; the account values of clearinghouseState are replaced by made-up ones. The test that reads this file compares formats only"
+ },
+ "metaAndAssetCtxs": [
+  {
+   "universe": [
+    {
+     "szDecimals": 5,
+     "name": "BTC",
+     "maxLeverage": 40,
+     "marginTableId": 56
+    },
+    {
+     "szDecimals": 4,
+     "name": "ETH",
+     "maxLeverage": 25,
+     "marginTableId": 55
+    },
+    {
+     "szDecimals": 1,
+     "name": "MATIC",
+     "maxLeverage": 20,
+     "marginTableId": 20,
+     "isDelisted": true
+    }
+   ],
+   "marginTables": [
+    [
+     50,
+     {
+      "description": "",
+      "marginTiers": [
+       {
+        "lowerBound": "0.0",
+        "maxLeverage": 50
+       }
+      ]
+     }
+    ],
+    [
+     51,
+     {
+      "description": "tiered 10x",
+      "marginTiers": [
+       {
+        "lowerBound": "0.0",
+        "maxLeverage": 10
+       },
+       {
+        "lowerBound": "3000000.0",
+        "maxLeverage": 5
+       }
+      ]
+     }
+    ]
+   ],
+   "collateralToken": 0
+  },
+  [
+   {
+    "funding": "0.0000109478",
+    "openInterest": "37940.1061800001",
+    "prevDayPx": "82845.0",
+    "dayNtlVlm": "2288021865.3033156395",
+    "premium": "-0.0004460474",
+    "oraclePx": "83399.2",
+    "markPx": "83362.0",
+    "midPx": "83361.5",
+    "impactPxs": [
+     "83361.0",
+     "83362.0"
+    ],
+    "dayBaseVlm": "27437.99026"
+   },
+   {
+    "funding": "0.0000125",
+    "openInterest": "1078769.4868000019",
+    "prevDayPx": "2483.4",
+    "dayNtlVlm": "1023787757.1645698547",
+    "premium": "-0.0003749591",
+    "oraclePx": "2506.94",
+    "markPx": "2505.83",
+    "midPx": "2505.95",
+    "impactPxs": [
+     "2505.9",
+     "2506.0"
+    ],
+    "dayBaseVlm": "408206.7295000004"
+   },
+   {
+    "funding": "0.0",
+    "openInterest": "0.0",
+    "prevDayPx": "0.37621",
+    "dayNtlVlm": "0.0",
+    "premium": null,
+    "oraclePx": "0.3754",
+    "markPx": "0.37621",
+    "midPx": null,
+    "impactPxs": null,
+    "dayBaseVlm": "0.0"
+   }
+  ]
+ ],
+ "meta": {
+  "universe": [
+   {
+    "szDecimals": 5,
+    "name": "BTC",
+    "maxLeverage": 40,
+    "marginTableId": 56
+   },
+   {
+    "szDecimals": 4,
+    "name": "ETH",
+    "maxLeverage": 25,
+    "marginTableId": 55
+   },
+   {
+    "szDecimals": 2,
+    "name": "ATOM",
+    "maxLeverage": 5,
+    "marginTableId": 5
+   }
+  ],
+  "marginTables": [
+   [
+    50,
+    {
+     "description": "",
+     "marginTiers": [
+      {
+       "lowerBound": "0.0",
+       "maxLeverage": 50
+      }
+     ]
+    }
+   ],
+   [
+    51,
+    {
+     "description": "tiered 10x",
+     "marginTiers": [
+      {
+       "lowerBound": "0.0",
+       "maxLeverage": 10
+      },
+      {
+       "lowerBound": "3000000.0",
+       "maxLeverage": 5
+      }
+     ]
+    }
+   ]
+  ],
+  "collateralToken": 0
+ },
+ "l2Book": {
+  "coin": "BTC",
+  "time": 1791946006503,
+  "levels": [
+   [
+    {
+     "px": "83448.0",
+     "sz": "17.33803",
+     "n": 88
+    },
+    {
+     "px": "83447.0",
+     "sz": "2.82653",
+     "n": 7
+    },
+    {
+     "px": "83446.0",
+     "sz": "0.84963",
+     "n": 2
+    },
+    {
+     "px": "83445.0",
+     "sz": "1.27783",
+     "n": 5
+    },
+    {
+     "px": "83444.0",
+     "sz": "0.13592",
+     "n": 2
+    },
+    {
+     "px": "83443.0",
+     "sz": "1.21219",
+     "n": 4
+    },
+    {
+     "px": "83442.0",
+     "sz": "1.91017",
+     "n": 4
+    },
+    {
+     "px": "83441.0",
+     "sz": "6.63652",
+     "n": 6
+    },
+    {
+     "px": "83440.0",
+     "sz": "11.4876",
+     "n": 24
+    },
+    {
+     "px": "83439.0",
+     "sz": "1.33189",
+     "n": 4
+    },
+    {
+     "px": "83438.0",
+     "sz": "3.49447",
+     "n": 8
+    },
+    {
+     "px": "83437.0",
+     "sz": "1.83594",
+     "n": 3
+    },
+    {
+     "px": "83436.0",
+     "sz": "1.87393",
+     "n": 6
+    },
+    {
+     "px": "83435.0",
+     "sz": "5.36173",
+     "n": 4
+    },
+    {
+     "px": "83434.0",
+     "sz": "14.76768",
+     "n": 17
+    },
+    {
+     "px": "83433.0",
+     "sz": "6.37344",
+     "n": 6
+    },
+    {
+     "px": "83432.0",
+     "sz": "13.77084",
+     "n": 6
+    },
+    {
+     "px": "83431.0",
+     "sz": "2.19998",
+     "n": 4
+    },
+    {
+     "px": "83430.0",
+     "sz": "1.09275",
+     "n": 4
+    },
+    {
+     "px": "83429.0",
+     "sz": "4.44275",
+     "n": 7
+    }
+   ],
+   [
+    {
+     "px": "83449.0",
+     "sz": "0.71165",
+     "n": 6
+    },
+    {
+     "px": "83451.0",
+     "sz": "0.00227",
+     "n": 2
+    },
+    {
+     "px": "83452.0",
+     "sz": "0.02178",
+     "n": 2
+    },
+    {
+     "px": "83453.0",
+     "sz": "0.24363",
+     "n": 2
+    },
+    {
+     "px": "83454.0",
+     "sz": "0.68103",
+     "n": 2
+    },
+    {
+     "px": "83455.0",
+     "sz": "0.91753",
+     "n": 2
+    },
+    {
+     "px": "83456.0",
+     "sz": "0.00148",
+     "n": 2
+    },
+    {
+     "px": "83457.0",
+     "sz": "0.00109",
+     "n": 1
+    },
+    {
+     "px": "83458.0",
+     "sz": "2.02351",
+     "n": 4
+    },
+    {
+     "px": "83459.0",
+     "sz": "0.0089",
+     "n": 2
+    },
+    {
+     "px": "83460.0",
+     "sz": "1.61047",
+     "n": 6
+    },
+    {
+     "px": "83461.0",
+     "sz": "0.52397",
+     "n": 5
+    },
+    {
+     "px": "83462.0",
+     "sz": "4.86488",
+     "n": 9
+    },
+    {
+     "px": "83463.0",
+     "sz": "0.88634",
+     "n": 5
+    },
+    {
+     "px": "83464.0",
+     "sz": "1.47375",
+     "n": 8
+    },
+    {
+     "px": "83465.0",
+     "sz": "2.75968",
+     "n": 10
+    },
+    {
+     "px": "83466.0",
+     "sz": "0.26184",
+     "n": 6
+    },
+    {
+     "px": "83467.0",
+     "sz": "0.41821",
+     "n": 9
+    },
+    {
+     "px": "83468.0",
+     "sz": "3.58271",
+     "n": 11
+    },
+    {
+     "px": "83469.0",
+     "sz": "4.73698",
+     "n": 8
+    }
+   ]
+  ]
+ },
+ "candleSnapshot": [
+  {
+   "t": 1791972060000,
+   "T": 1791972119999,
+   "s": "BTC",
+   "i": "1m",
+   "o": "83206.0",
+   "c": "83221.0",
+   "h": "83240.0",
+   "l": "83164.0",
+   "v": "35.02048",
+   "n": 329
+  },
+  {
+   "t": 1791972120000,
+   "T": 1791972179999,
+   "s": "BTC",
+   "i": "1m",
+   "o": "83218.0",
+   "c": "83200.0",
+   "h": "83255.0",
+   "l": "83200.0",
+   "v": "57.69528",
+   "n": 259
+  },
+  {
+   "t": 1791972180000,
+   "T": 1791972239999,
+   "s": "BTC",
+   "i": "1m",
+   "o": "83201.0",
+   "c": "83212.0",
+   "h": "83213.0",
+   "l": "83169.0",
+   "v": "10.32056",
+   "n": 161
+  }
+ ],
+ "fundingHistory": [
+  {
+   "coin": "XMR",
+   "fundingRate": "0.0000125",
+   "premium": "0.0004149097",
+   "time": 1791687600010
+  },
+  {
+   "coin": "XMR",
+   "fundingRate": "0.0000125",
+   "premium": "0.0002049978",
+   "time": 1791691200017
+  },
+  {
+   "coin": "XMR",
+   "fundingRate": "0.0000125",
+   "premium": "0.0000191637",
+   "time": 1791694800004
+  }
+ ],
+ "predictedFundings": [
+  [
+   "0G",
+   [
+    [
+     "BinPerp",
+     {
+      "fundingRate": "0.00005",
+      "nextFundingTime": 1792022400000,
+      "fundingIntervalHours": 4
+     }
+    ],
+    [
+     "HlPerp",
+     {
+      "fundingRate": "0.0000125",
+      "nextFundingTime": 1792011600000,
+      "fundingIntervalHours": 1
+     }
+    ],
+    [
+     "BybitPerp",
+     {
+      "fundingRate": "-0.0000028",
+      "nextFundingTime": 1792022400000,
+      "fundingIntervalHours": 4
+     }
+    ]
+   ]
+  ],
+  [
+   "2Z",
+   [
+    [
+     "BinPerp",
+     {
+      "fundingRate": "0.00005",
+      "nextFundingTime": 1792022400000,
+      "fundingIntervalHours": 4
+     }
+    ],
+    [
+     "HlPerp",
+     {
+      "fundingRate": "0.0000125",
+      "nextFundingTime": 1792011600000,
+      "fundingIntervalHours": 1
+     }
+    ],
+    [
+     "BybitPerp",
+     {
+      "fundingRate": "0.00005",
+      "nextFundingTime": 1792022400000,
+      "fundingIntervalHours": 4
+     }
+    ]
+   ]
+  ]
+ ],
+ "clearinghouseState": {
+  "marginSummary": {
+   "accountValue": "1234.567891",
+   "totalNtlPos": "0.0",
+   "totalRawUsd": "1234.567891",
+   "totalMarginUsed": "0.0"
+  },
+  "crossMarginSummary": {
+   "accountValue": "1234.567891",
+   "totalNtlPos": "0.0",
+   "totalRawUsd": "1234.567891",
+   "totalMarginUsed": "0.0"
+  },
+  "crossMaintenanceMarginUsed": "0.0",
+  "withdrawable": "1234.567891",
+  "assetPositions": [],
+  "time": 1791975690658
+ },
+ "allMids": {
+  "BTC": "83361.5",
+  "ETH": "2505.95",
+  "SOL": "107.495"
+ }
+}

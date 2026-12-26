@@ -1,0 +1,10 @@
+#!/usr/bin/python3
+"""The slow blend program's entry: one run (`run --wake <id>`)."""
+import os
+import sys
+
+sys.dont_write_bytecode = True                  # no bytecode caches beside the program's files
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import slowblend  # noqa: E402
+
+sys.exit(slowblend.main(sys.argv[1:]))

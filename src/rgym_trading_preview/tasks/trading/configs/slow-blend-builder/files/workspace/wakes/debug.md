@@ -1,0 +1,1 @@
+This is a debug wake: your program raised an alert in /workspace/program/ALERT. Repair it as AGENTS.md says ("Alerts and the debug wake"), then end the run. If /workspace/program/ALERT does not exist, restore the guard on the `debug` line of your crontab and end the run.

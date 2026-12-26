@@ -1,0 +1,43 @@
+# The news environment's own Python packages, installed by the Dockerfile on top of rgym's core image:
+#
+#     pip install --no-cache-dir -r requirements.txt && pip check
+#
+#   tantivy       the gdelt source's index (gdelt.py); pinned to the version that reads the built index
+#   trafilatura   article text extraction (article.py); every package below it can change an extracted text, which
+#                 is why each is pinned and why article.py stamps their versions into every text record it keeps
+# No brotli: news_env.py's fetch refuses Content-Encoding br (no caller asks for it).
+#
+# Every pin is a release at least two weeks old: uploaded to PyPI on or before 2026-10-31 (checked 2026-11-14).
+# The closure is what `uv pip compile --exclude-newer 2026-11-01T00:00:00Z --only-binary :all: --python-version 3.12`
+# gives for the two top-level pins, the same for x86_64-manylinux_2_28 and aarch64-manylinux_2_28. Checked on
+# 2026-11-14 in a clean Python 3.12.7 venv built from this file alone: `pip check` passes and `pip freeze` equals it.
+# Against the core image's own packages the check is the image build itself: the Dockerfile runs `pip check` after
+# the install, so a conflict with a package of the core image fails the build.
+#
+# Licences (package metadata): trafilatura, courlan, htmldate, tzdata Apache-2.0; regex Apache-2.0 AND CNRI-Python;
+# python-dateutil Apache-2.0 AND BSD-3-Clause (its "Dual License"); babel, dateparser, lxml, lxml_html_clean
+# BSD-3-Clause; jusText BSD-2-Clause; charset-normalizer, pytz, six, tzlocal, urllib3 MIT; certifi MPL-2.0; tld
+# MPL-1.1 OR GPL-2.0-only OR LGPL-2.1-or-later (MPL-1.1 chosen); tantivy names none in its metadata (its repository,
+# quickwit-oss/tantivy-py, is MIT).
+
+tantivy==0.26.0
+trafilatura==2.0.0
+
+# trafilatura's dependencies, direct and indirect
+babel==2.18.0
+certifi==2026.10.23
+charset-normalizer==3.5.2
+courlan==1.4.0
+dateparser==1.4.3
+htmldate==1.11.0
+justext==3.0.2
+lxml==6.1.3
+lxml-html-clean==0.4.6
+python-dateutil==3.0.0
+pytz==2026.6
+regex==2026.9.29
+six==1.17.0
+tld==0.13.2
+tzdata==2026.6
+tzlocal==5.4.5
+urllib3==2.8.0

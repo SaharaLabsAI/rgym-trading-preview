@@ -1,0 +1,54 @@
+# The exact version of every Python package pip installs in the task's agent layer (Dockerfile): the two packages the
+# Dockerfile names and all of their dependencies. Both pip installs pass this file with -c, so the layer gets the same
+# packages whatever day it is built on. A constraints file only limits versions: it installs nothing by itself, and
+# pip installs a package it does not name at the newest version. So the build's licence step (licences.py --pinned)
+# stops the build when pip added or changed a package that is not below at the version installed.
+#
+# Every pin is a release uploaded to PyPI before 2026-11-22 (at least two weeks before it was checked, 2026-12-06).
+# The list is what `uv pip compile` gives for the Dockerfile's two pins with Debian's packages held at their versions:
+#
+#     printf 'hyperliquid-python-sdk==0.24.0\npyarrow==17.0.0\n' > in.txt
+#     printf 'numpy==1.24.2\nurllib3==1.26.12\nidna==3.3\ncharset-normalizer==3.0.1\n' > debian.txt
+#     uv pip compile in.txt -c debian.txt --exclude-newer 2026-11-22T00:00:00Z --only-binary :all: \
+#         --python-version 3.11 --python-platform x86_64-manylinux_2_36
+#
+# and the same for aarch64-manylinux_2_36, which gives the same list (the agent image is Debian 12: Python 3.11,
+# glibc 2.36). Every package below has a wheel for both architectures.
+#
+# Debian's packages. The Dockerfile installs numpy, pandas, scipy and requests from Debian before pip runs. Four of
+# them meet what the packages below require, so pip leaves them as Debian installed them and they are not listed:
+# numpy 1.24.2 (for pyarrow), and urllib3 1.26.12, idna 3.3 and charset-normalizer 3.0.1 (for requests). pip does
+# install its own requests and certifi, next to Debian's: the SDK needs requests 2.31 or later (Debian has 2.28.1),
+# and requests 2.34 needs certifi 2023.5.7 or later (Debian has 2022.9.24).
+#
+# To move a pin: change the Dockerfile's pin, run the commands above for both platforms, and replace the lines below
+# with the result, minus the four Debian packages.
+
+annotated-types==0.8.0
+bitarray==3.12.4
+certifi==2026.11.20
+ckzg==2.1.8
+cytoolz==1.2.0
+eth-abi==6.0.0
+eth-account==0.13.7
+eth-hash==0.8.0
+eth-keyfile==0.8.1
+eth-keys==0.8.0
+eth-rlp==3.0.0
+eth-typing==6.0.0
+eth-utils==5.3.1
+hexbytes==2.0.0
+hyperliquid-python-sdk==0.24.0
+msgpack==1.2.4
+parsimonious==0.10.0
+pyarrow==17.0.0
+pycryptodome==3.24.1
+pydantic==2.14.4
+pydantic-core==2.50.5
+regex==2026.11.19
+requests==2.34.2
+rlp==5.0.0
+toolz==1.2.0
+typing-extensions==4.16.0
+typing-inspection==0.4.5
+websocket-client==1.9.2

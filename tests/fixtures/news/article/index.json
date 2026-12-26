@@ -1,0 +1,62 @@
+{
+ "_about": "Made-up answers in the shapes the Internet Archive gives: its capture index (one JSON list per URL, or its 403 for a publisher it no longer lists) and its `id_` captures (the page as captured, with a Content-Type and a Memento-Datetime header). No page, publisher, URL, person or event here is real; every date is in 2026. `release` has two captures of one press release; `story` has one served capture among four rows (an earlier one, an http redirect row, and a later row of the URL with a trailing slash, which is another page); `quotes` is a page with no article in it, listed seven times, six of them under another spelling of its query; `withdrawn` is a publisher the index refuses to list.",
+ "quotes": {
+  "captures": {
+   "20260124220921": {
+    "content_type": "text/html; charset=UTF-8",
+    "file": "quotes.20260124220921.html",
+    "memento_datetime": "Sat, 24 Jan 2026 22:09:21 GMT",
+    "status": 200
+   }
+  },
+  "cdx": {
+   "file": "quotes.cdx.json",
+   "status": 200
+  },
+  "url": "https://markets.k-finance.example/stocks/quote?Symbol=321:2578286943"
+ },
+ "release": {
+  "captures": {
+   "20260611004942": {
+    "content_type": "text/html; charset=UTF-8",
+    "file": "release.20260611004942.html",
+    "memento_datetime": "Thu, 11 Jun 2026 00:49:42 GMT",
+    "status": 200
+   },
+   "20260611032814": {
+    "content_type": "text/html; charset=UTF-8",
+    "file": "release.20260611032814.html",
+    "memento_datetime": "Thu, 11 Jun 2026 03:28:14 GMT",
+    "status": 200
+   }
+  },
+  "cdx": {
+   "file": "release.cdx.json",
+   "status": 200
+  },
+  "url": "https://www.k-newswire.example/news-releases/harbour-kiln-ceramics-opens-a-second-workshop-in-port-aldery-302796737.html"
+ },
+ "story": {
+  "captures": {
+   "20261105143812": {
+    "content_type": "text/html; charset=UTF-8",
+    "file": "story.20261105143812.html",
+    "memento_datetime": "Thu, 05 Nov 2026 14:38:12 GMT",
+    "status": 200
+   }
+  },
+  "cdx": {
+   "file": "story.cdx.json",
+   "status": 200
+  },
+  "url": "https://www.k-markets.example/world/harbour-council-vote-leaves-two-small-parties-holding-the-balance-article-14071825.html"
+ },
+ "withdrawn": {
+  "captures": {},
+  "cdx": {
+   "file": "withdrawn.cdx.html",
+   "status": 403
+  },
+  "url": "https://www.k-daily.example/national/2026/jun/10/school-phone-rules-one-term-on"
+ }
+}

@@ -1,0 +1,181 @@
+{
+ "accounts": {
+  "from": "2026-06-23T00:00:00Z",
+  "spot": "@107 (HYPE/USDC) only, from the frozen spotMeta",
+  "user_fills": 16,
+  "user_funding": 1,
+  "user_ledger": 2
+ },
+ "books": [
+  {
+   "absent_hours": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "coins": 1,
+   "day": "2026-06-24",
+   "empty_books": {},
+   "missing_coin_hours": {
+    "AAA": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23
+    ]
+   },
+   "out_of_order": 0
+  }
+ ],
+ "cadence": {
+  "2026-06-24": {
+   "max_gap_ms": 1799999,
+   "median_of_coin_medians_ms": 1799499.5
+  }
+ },
+ "candles": {
+  "seeded": 1,
+  "started_at_first_trade": [
+   "@107",
+   "BBB"
+  ]
+ },
+ "coins": null,
+ "counts": {
+  "book_coin_hours": 2,
+  "book_snapshots": 4,
+  "candles_1d": 10,
+  "candles_1h": 2,
+  "candles_1m": 3901,
+  "candles_4h": 8,
+  "ctx_minutes": 3,
+  "funding": 1,
+  "trades": 8
+ },
+ "ctx": [
+  {
+   "coins": 2,
+   "day": "2026-06-24",
+   "empty_fields": {},
+   "minutes": 3,
+   "rebuilt_minutes": 0,
+   "recorded_minutes": 3
+  }
+ ],
+ "ctx_rebuild": {
+  "check": {},
+  "days_checked": [],
+  "days_rebuilt": [],
+  "minutes_rebuilt": 0
+ },
+ "date": "2026-10-20",
+ "delistings": {
+  "BBB": {
+   "settled_at_iso": "2026-06-24T12:00:08Z",
+   "settled_px": "5.0"
+  }
+ },
+ "marks": {
+  "blocks_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+  "days": [
+   {
+    "changes": 2,
+    "coins": 2,
+    "day": "2026-06-23",
+    "rows": 2,
+    "updates": 1
+   },
+   {
+    "changes": 3,
+    "coins": 2,
+    "day": "2026-06-24",
+    "rows": 51,
+    "updates": 5
+   }
+  ],
+  "gaps_over_30s": [],
+  "rows": 53,
+  "scan": "t-blocks",
+  "updates": 6
+ },
+ "name": "hyperliquid-market-test-v1",
+ "sources": [
+  {
+   "fetch_id": "t-s3",
+   "kind": "s3"
+  },
+  {
+   "fetch_id": "t-api",
+   "kind": "api"
+  }
+ ],
+ "span": {
+  "end": "2026-06-25T00:00:00Z",
+  "lookback_start": "2026-06-23T00:00:00Z",
+  "start": "2026-06-24T00:00:00Z"
+ },
+ "trades": [
+  {
+   "blocks": 3,
+   "day": "2026-06-23",
+   "liquidation_trades": 1,
+   "repeated_blocks": 0,
+   "trade_hours": 2,
+   "trades": 3,
+   "vault_netting_fills": 1
+  },
+  {
+   "blocks": 5,
+   "day": "2026-06-24",
+   "liquidation_trades": 0,
+   "repeated_blocks": 0,
+   "trade_hours": 4,
+   "trades": 5,
+   "vault_netting_fills": 0
+  }
+ ],
+ "versions": {
+  "format": "ow-hl-pack-1",
+  "level": "9",
+  "libzstd": "1.5.7",
+  "python": "3.12.7",
+  "zstandard": "0.25.0"
+ }
+}

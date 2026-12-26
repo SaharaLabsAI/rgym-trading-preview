@@ -1,0 +1,92 @@
+# rgym-trading-preview: a content package for rgym. It carries folders of content (two environments, one task and a
+# data registry) and no framework code. rgym finds them through the three entry points below, under the prefix
+# `trading`: the task is trading/trading, the environments trading/hyperliquid-market and trading/news.
+#
+# rgym is deliberately not a dependency. Neither rgym nor this package is on PyPI, so a dependency named rgym would
+# send pip to PyPI for it. The rgym versions this package works with are stated in the package itself
+# (RGYM_VERSIONS in src/rgym_trading_preview/__init__.py), and rgym checks them when it loads the package.
+
+[build-system]
+requires = ["setuptools>=77.0.3"]          # 77: the licence as an SPDX expression (`license = "Apache-2.0"`)
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rgym-trading-preview"
+dynamic = ["version"]
+description = "A trading world for rgym: a Hyperliquid market environment, a news environment and a paper-trading task"
+readme = "README.md"
+requires-python = ">=3.12"
+# The licence of this repository's code and text. The data the package downloads keeps its sources' terms (NOTICE and
+# the dataset cards). setuptools finds LICENSE and NOTICE by its default patterns and puts both into the wheel's
+# metadata.
+license = "Apache-2.0"
+dependencies = []
+
+[project.optional-dependencies]
+# What the unit tests import beyond rgym and its own `dev` extra: the market environment and the grader (zstandard,
+# orjson, pyarrow), the baseline program (numpy, pandas, pyarrow, requests) and the news environment (tantivy reads
+# the full-text index; trafilatura extracts article text). Each environment's image pins its packages in its
+# requirements.txt (envs/hyperliquid-market: pyarrow and orjson; envs/news: trafilatura's whole dependency tree);
+# installing those files as well gives the tests the same versions.
+# numpy stays below 2.5, which deprecates a timedelta unit that pandas 2.3 still uses inside every pd.Timedelta: the
+# program's tests would warn on each one and stop working when numpy turns the warning into an error.
+test = [
+    "pytest>=8",
+    "pytest-asyncio>=0.24",
+    "zstandard>=0.22",
+    "orjson>=3.9",
+    "pyarrow>=17",
+    "numpy>=2,<2.5",
+    "pandas>=2.2",
+    "requests>=2.31",
+    "tantivy==0.26.0",
+    "trafilatura==2.0.0",
+    "justext==3.0.2",
+]
+
+# Each value is the absolute path of a folder inside the package (src/rgym_trading_preview/__init__.py says why the
+# attributes are not named after the folders).
+[project.entry-points."rgym.envs"]
+trading = "rgym_trading_preview:ENVS_DIR"
+
+[project.entry-points."rgym.tasks"]
+trading = "rgym_trading_preview:TASKS_DIR"
+
+[project.entry-points."rgym.datasets"]
+trading = "rgym_trading_preview:DATASETS_DIR"
+
+[tool.setuptools.dynamic]
+version = {attr = "rgym_trading_preview.__version__"}
+
+# The content folders whose names are Python identifiers (envs/news, tasks/trading/grader, ...) are listed as
+# namespace packages, so that setuptools installs them as such rather than as data of a package it does not know;
+# the folders with a dash in their name are data. Either way every file lands at the same path.
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["rgym_trading_preview", "rgym_trading_preview.*"]
+namespaces = true
+
+# The content folders are package data, every file of them. `**/*` alone skips hidden names, so the `.*` patterns
+# keep the .gitkeep files that hold empty starting folders, and the agent's skills under .agents/. File modes are
+# kept: the baseline program's entry, configs/slow-blend-program/files/workspace/program/run, stays executable.
+[tool.setuptools.package-data]
+rgym_trading_preview = [
+    "envs/**/*", "envs/**/.*", "envs/**/.*/**/*",
+    "tasks/**/*", "tasks/**/.*", "tasks/**/.*/**/*",
+    "datasets/**/*",
+]
+
+# What a build from a working tree (`pip install .`) must leave out although the `.*` patterns above match it: caches,
+# key files, editor swap files and notebook checkpoints. A build from git holds only tracked files anyway.
+[tool.setuptools.exclude-package-data]
+rgym_trading_preview = [
+    "**/__pycache__/*", "**/*.pyc", "**/.DS_Store",
+    "**/.env", "**/*.env", "**/*.swp", "**/.ipynb_checkpoints/*", "**/.pytest_cache/*",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# importlib import mode: the test folders have no __init__.py, and two of them hold a file of the same name.
+addopts = "--import-mode=importlib"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

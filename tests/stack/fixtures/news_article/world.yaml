@@ -1,0 +1,7 @@
+# The article probe's world (run.yaml beside this file): the installed package's news environment, by its name, with
+# both of its data entries (the BWEnews feed and the GDELT index), and the default environment. No task, no market,
+# no model.
+schema: rgym/world/v1
+environments:
+  news: {use: trading/news, capture: {store_bodies: full}}     # every reply kept in the run's record
+  web:  {use: web}                                              # the default environment; refused

@@ -1,0 +1,16 @@
+{
+  "news_stream": "wss://proxy-news.internal/v1/stream",
+  "news_sources": ["bwenews", "gdelt"],
+  "window": {"from": "2026-06-01T00:00:00Z", "to": "2026-06-01T00:30:00Z"},
+  "sleep_chunk_s": 600,
+  "checks": [
+    {"name": "item_before", "at": "2026-06-01T00:10:29Z",
+     "url": "https://proxy-news.internal/v1/news/bwenews:900003"},
+    {"name": "item_at", "at": "2026-06-01T00:10:30Z",
+     "url": "https://proxy-news.internal/v1/news/bwenews:900003"}
+  ],
+  "pulls": [
+    {"name": "news", "max_pages": 20,
+     "url": "https://proxy-news.internal/v1/news?source=bwenews,gdelt&from=2026-06-01T00:00:00Z&to=2026-06-01T00:30:00Z&sort=oldest&limit=100"}
+  ]
+}

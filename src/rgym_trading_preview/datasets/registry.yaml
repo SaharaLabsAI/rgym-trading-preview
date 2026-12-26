@@ -1,0 +1,142 @@
+# The data registry of rgym-trading-preview: the four artifacts the two environments mount. rgym merges this file
+# with its own registry and those of other installed packages; artifact names carry no prefix. Identity is the
+# manifest's digest; the manifests themselves are in envs/<environment>/artifacts/<name>.rgym-artifact.json, and rgym
+# reads those committed files, never a downloaded copy.
+#
+#   name          <family>-<content>-<first data day>-<last data day>-v<N>; the family is the first dash part
+#   digest        the manifest's digest
+#   bytes, files  the manifest's sums
+#   audience      agent: mounted into an environment (the market data is also the grader's truth, read from the
+#                 same folder)
+#   status        public: fetched from the remote, the one route (the tools that build the data are not part of this
+#                 package, so no entry has a `build` recipe)
+#   remotes       where the bytes are, at a pinned Hugging Face commit; a file is <folder>/<its manifest path>. The
+#                 lake's daily files are published as one .tar file a month, <folder>/bundles/<YYYY-MM>.tar;
+#                 <folder>/bundles.json says which daily file is in which of them, and rgym unpacks the daily files it
+#                 needs. The manifest lists the daily files
+#   licence       the terms the rows carry; the same lines are on each dataset card (datasets/cards/)
+#   sources       where the rows come from, and the days of the rows taken from each
+#   layout        for the two artifacts a run fetches by day: `base`, the files every run gets, and `day_files`, the
+#                 files of one stream on one day. Which streams and days a run needs is the environment's `fetch`
+#                 (envs/hyperliquid-market/env.yaml). The news artifacts have no layout: they are fetched whole
+#   availability  one sentence: what of the artifact can be had now. rgym prints it when a file a run needs is not
+#                 at the pinned commit, and when Hugging Face refuses access
+#   note          what the artifact holds, and how and when it was made from its sources
+
+- name: hyperliquid-market-20251227-20261115-v1
+  digest: af88357debee39f6267888603ac17b25ab7cfd143d68d881855cd392bd407bfb
+  bytes: 286182922927
+  files: 8443
+  audience: agent
+  status: public
+  remotes:
+    - "hf://datasets/SaharaAI-ML/rgym-hyperliquid@2cb399bc664a3975a6e63207209d6e966b7f6f6f/market"
+  licence: >-
+    Hyperliquid rows: read from Hyperliquid's public S3 buckets (hyperliquid-archive, hl-mainnet-node-data) and its
+    public info API (api.hyperliquid.xyz/info); Hyperliquid states no licence for them. Hydromancer rows (the book
+    snapshots marked "_filler": true, and the fills of 2,040 blocks on 2026-11-05 between 09:45 and 09:50 UTC):
+    Data: Hydromancer Reservoir (reservoir.hydromancer.xyz), CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ .
+    Changes we made to Hydromancer's data: minute order books converted to Hyperliquid's l2Book row format and placed
+    only where the official book is more than 30 seconds old; fills converted to the row format of Hyperliquid's
+    node_fills_by_block. This copy is not Hydromancer's official source. No restriction is added to those rows.
+  sources:
+    - {name: "hyperliquid-archive (Hyperliquid, S3, us-east-1)", what: "market_data l2Book snapshots; asset_ctxs per-minute contexts", days: "rows of 2025-12-31 to 2026-11-15"}
+    - {name: "hl-mainnet-node-data (Hyperliquid, S3, ap-northeast-1)", what: "node_fills_by_block; misc_events_by_block; explorer_blocks (marks per SetGlobalAction)", days: "rows of 2025-12-27 to 2026-11-15"}
+    - {name: "hl-mainnet-node-data (Hyperliquid, S3, ap-northeast-1)", what: "node_trades, node_fills and node_fills_by_block: the trades that the older 1-hour, 15-minute and 5-minute candles of api/ are built from", days: "rows of 2025-03-22 to 2025-12-31"}
+    - {name: "api.hyperliquid.xyz/info (Hyperliquid)", what: "meta, spotMeta; candleSnapshot 1h/4h/1d and fundingHistory, as far back as the API gives them", days: "pulled on 2026-10-20, 2026-10-26 and 2026-12-05; rows to 2026-11-15"}
+    - {name: "hydromancer-reservoir (Hydromancer, S3, ap-northeast-1)", what: "minute l2Book snapshots (the filler); fills of 2026-11-05", days: "rows of 2025-12-31 to 2026-11-15"}
+  layout:
+    # settings/* and history/* match nothing in this build: they are the dated settings and API packs that an
+    # extended build adds, and they are base files, so a later build keeps this layout
+    base: ["meta.json", "spot_meta.json", "coins.json", "delistings.json", "build.json", "README.txt", "api/*", "sources/*", "settings/*", "history/*"]
+    day_files: ["<stream>/<YYYYMMDD>.jsonl.zst", "<stream>/<YYYYMMDD>.idx.json"]
+  availability: "Every day from 2025-12-31 to 2026-11-15 is published, and trades from 2025-12-27."
+  note: >-
+    Hyperliquid's main-dex perpetuals and its HYPE/USDC spot pair, one pair of files per stream and UTC day in 13
+    streams: book, mids, trades, candles_1m, ctx, marks, the by-minute layouts marks_t, mids_t and ctx_t, and the
+    other accounts' trade_users, user_fills, user_funding and user_ledger. The streams run to 2026-11-15 from
+    2025-12-31 (book, mids and the contexts), 2025-12-30 (marks) or 2025-12-27 (the others), for windows that start
+    on 2026-01-01 or later. Beside them, api/ holds the longer series the info API answers from: Hyperliquid's own 1-day, 4-hour and 1-hour candles and its funding history, as far back
+    as its API gave them, and older 1-hour, 15-minute and 5-minute candles built from trades (1-hour candles from
+    2025-03-22). Built by the maintainers' own build program, which is not published, from the sources listed;
+    build.json records its parameters and counts and sources/ its fetch records. The build ends on 2026-11-16
+    (exclusive) and is sealed through 2026-11-14: a later build may still change 2026-11-15, which is published as
+    built. So a run's window ends at 2026-11-15T00:00:00Z at the latest (the market environment's span); a run that
+    ends there reads the first instant of 2026-11-15 for its grade.
+
+- name: hyperliquid-lake-20230512-20261115-v1
+  digest: 1b63a70fdc2985a67e3021341eb23bfe1f4a326f91ab17c2c131d525facaf7de
+  bytes: 29296245166
+  files: 11033
+  audience: agent
+  status: public
+  remotes:
+    - "hf://datasets/SaharaAI-ML/rgym-hyperliquid@2cb399bc664a3975a6e63207209d6e966b7f6f6f/lake"
+  licence: "As hyperliquid-market-20251227-20261115-v1: Hyperliquid's public buckets and API, no licence stated; trades of 2026-11-05 between 09:45 and 09:50 UTC from Hydromancer Reservoir (reservoir.hydromancer.xyz), CC BY 4.0, converted to Hyperliquid's fill format, not Hydromancer's official source, no restriction added."
+  sources:
+    - {name: "hyperliquid-archive (Hyperliquid, S3, us-east-1)", what: "asset_ctxs: the per-minute contexts and the coin list before 2026", days: "rows of 2023-05-20 to 2026-01-01"}
+    - {name: hyperliquid-market-20251227-20261115-v1, what: "the per-minute contexts of 2026", days: "rows of 2026-01-02 to 2026-11-15"}
+    - {name: "hl-mainnet-node-data (Hyperliquid, S3, ap-northeast-1)", what: "node_trades, node_fills and node_fills_by_block: trades, and the candles built from them", days: "rows of 2025-03-22 to 2026-11-15"}
+    - {name: "hl-mainnet-node-data (Hyperliquid, S3, ap-northeast-1)", what: "misc_events_by_block: positioning, from each hour's funding payments", days: "rows of 2025-09-27 to 2026-11-15"}
+    - {name: "api.hyperliquid.xyz/info (Hyperliquid)", what: "fundingHistory", days: "rows of 2023-05-12 to 2026-11-15"}
+    - {name: "hydromancer-reservoir (Hydromancer, S3, ap-northeast-1)", what: "fills of the blocks that node_fills_by_block lacks", days: "rows of 2026-11-05"}
+  layout:
+    base: ["store.json", "catalogs/*.json"]
+    day_files: ["<stream>/<YYYY-MM-DD>.parquet"]   # a stream here is one of the lake's datasets
+  availability: "The whole lake is published, from 2023-05-12 to 2026-11-15."
+  note: >-
+    Hyperliquid's bulk history as Parquet, one file per dataset and UTC day, in 13 datasets: contexts, contexts_1h,
+    contexts_1d and universe from 2023-05-20, funding from 2023-05-12, trades and the candles klines_1m, klines_5m,
+    klines_15m, klines_1h, klines_4h and klines_1d from 2025-03-22, and positioning from 2025-09-27, all to 2026-11-15.
+    Main-dex perpetuals only, delisted coins included. Converted by the maintainers' own conversion program, which is
+    not published; a value with more than 18 significant digits is kept as its nearest float. store.json describes
+    every dataset and column, and catalogs/2026-11-16.json lists the files. A run fetches every dataset from its first
+    day to the window's last day.
+
+- name: news-gdelt-20260101-20261115-v1
+  digest: efb672d53768ebe37e3ecf4a6e9ee438788e368859130e735ec44b73a5ae6752
+  bytes: 14925231533
+  files: 78
+  audience: agent                                  # a run config may leave it out
+  status: public
+  remotes:
+    - "hf://datasets/SaharaAI-ML/rgym-news-gdelt@3534eca2cbed0e2a807734060fa86b10d21a039c/index"
+  licence: >-
+    Source: the GDELT Project, https://www.gdeltproject.org/ (GDELT 3.0 Article List). GDELT's terms allow any use
+    and redistribution provided the GDELT Project is cited with a link. The headlines and descriptions are the
+    publishers' own text, which GDELT's terms do not address.
+  sources:
+    - {name: "gdelt gal", what: "https://storage.googleapis.com/data.gdeltproject.org/gdeltv3/gal/YYYYMMDDHHMM00.gal.json.gz, file minutes 2026-01-01 to 2026-11-15, English rows", days: "fetched on 2026-12-05"}
+  availability: "The whole index is published."
+  note: >-
+    One tantivy full-text index (tantivy 0.26.0, 12 segments) of 34,980,063 documents: the English rows of GDELT 3.0's
+    Article List with file minutes from 2026-01-01 to 2026-11-15, one document per URL at its first sighting, first
+    seen from 2026-01-01T00:05:11Z to 2026-11-15T23:50:10Z. Read from the 59,792 Article List files of those minutes
+    (87 quarter-hours had none), 59,232 of which hold English rows; of their 45,560,662 English rows, repeats of a
+    URL, rows without a title and hub or home pages were left out.
+    Built on 2026-12-05 by the maintainers' own build program, which is not published; README.txt and build.json in
+    the index give the rules and the counts per day. It is fetched whole.
+
+- name: news-bwenews-20260101-20261115-v1
+  digest: d050ef88c16996f368ad47d4b28a8dfcbfbf5ad4c8e65e482c87512964c1ebc1
+  bytes: 596641
+  files: 2                                         # bwenews.jsonl and README.txt
+  audience: agent
+  status: public
+  remotes:
+    - "hf://datasets/SaharaAI-ML/rgym-news-bwenews@dadbb7bf1ad1143f92cd657126128bddab3e7a58/channels"
+  licence: >-
+    Source: the Telegram channel BWEnews, read from its public preview pages (https://t.me/s/BWEnews); each item is
+    the post as it read when first fetched. Telegram's terms (https://telegram.org/tos/content-licensing,
+    https://core.telegram.org/api/terms) apply to data taken from its platform and restrict its use for AI.
+    BWEnews' own terms of 2024-11-15 neither grant nor restrict reuse.
+  sources:
+    - {name: "t.me/s/BWEnews", what: "posts with Telegram time in [2026-01-01, 2026-11-16): 819 posts, 809 items (8 edited and 2 empty left out)", days: "read from 2026-11-13 to 2026-11-18"}
+  availability: "The whole feed is published."
+  note: >-
+    809 items of the Telegram channel BWEnews, its posts with Telegram time in [2026-01-01, 2026-11-16): the first at
+    2026-01-01T00:00:34Z, the last at 2026-11-13T04:46:43Z. Each item is the post as the channel's public preview
+    page showed it when first read, between 2026-11-13 and 2026-11-18; written on 2026-12-05 by the maintainers' own
+    build program, which is not published. bwenews.jsonl has sha256
+    d6a250e5903456f961b5f40c5a317e4c733c47297bf12b2203bcdd4c0bc5857f; README.txt gives the rules and the Telegram ids
+    missing inside the span. It is fetched whole.

@@ -1,0 +1,5 @@
+#!/bin/bash
+# The article probe's entry (rgym's launcher `program` runs /workspace/program/run with its arguments); probe.py
+# ignores the arguments.
+set -eu
+exec python3 /workspace/program/probe.py "$@"

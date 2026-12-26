@@ -1,0 +1,5 @@
+{
+  "latency_s": 5,
+  "history_days": 100,
+  "jobs": 2
+}

@@ -1,0 +1,8 @@
+[["timestamp","original","statuscode","digest","mimetype","length"],
+["20260124220921","https://markets.k-finance.example/stocks/quote?Symbol=321:2578286943","200","C3Q4SNF7ZRHKBPO7EE5GBN7WHNPV7JAX","text/html","1339"],
+["20260220132602","https://markets.k-finance.example/stocks/quote?Symbol=321%3A2578286943","200","BMJUJKQ7T6RDJHFUMIHZFEXAOPABJJ5Q","text/html","936"],
+["20260308123653","https://markets.k-finance.example/stocks/quote?Symbol=321%3A2578286943","200","M2FHUYP4I6JXOJGRSVPWBD4MJMZ6LUXE","text/html","951"],
+["20260409125010","https://markets.k-finance.example/stocks/quote?Symbol=321%3A2578286943","200","4Y7IFIFETZP4PGQ7ITORROEKMYCJWQ7S","text/html","961"],
+["20260512213926","https://markets.k-finance.example/stocks/quote?Symbol=321%3A2578286943","200","EQWQITMUWQCIVZTYPAYUEDX4265QXM64","text/html","975"],
+["20260621063836","https://markets.k-finance.example/stocks/quote?Symbol=321%3A2578286943","200","3G7YN2BSNEHU6Y6UGSYTS72JJLLB7QFF","text/html","1014"],
+["20260812201335","https://markets.k-finance.example/stocks/quote?Symbol=321%3A2578286943","200","7NYM24QWI4OV37EHV4OC4DZIH7NP44EH","text/html","1003"]]

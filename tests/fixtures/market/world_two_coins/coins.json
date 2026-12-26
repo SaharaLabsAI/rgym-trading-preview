@@ -1,0 +1,31 @@
+{
+ "AAA": {
+  "book_hours": 2,
+  "ctx_days": 1,
+  "ctx_first": 1782259200000,
+  "ctx_last": 1782277260000,
+  "meta": {
+   "marginTableId": 10,
+   "maxLeverage": 10,
+   "name": "AAA",
+   "szDecimals": 2
+  },
+  "meta_index": 0,
+  "trades": 4
+ },
+ "BBB": {
+  "book_hours": 0,
+  "ctx_days": 1,
+  "ctx_first": 1782259200000,
+  "ctx_last": 1782277260000,
+  "meta": {
+   "isDelisted": true,
+   "marginTableId": 3,
+   "maxLeverage": 3,
+   "name": "BBB",
+   "szDecimals": 1
+  },
+  "meta_index": 1,
+  "trades": 1
+ }
+}

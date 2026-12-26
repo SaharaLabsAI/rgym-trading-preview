@@ -1,0 +1,1 @@
+{"universe": [{"szDecimals": 2, "name": "AAA", "maxLeverage": 10, "marginTableId": 10}, {"szDecimals": 1, "name": "BBB", "maxLeverage": 3, "marginTableId": 3, "isDelisted": true}, {"szDecimals": 0, "name": "CCC", "maxLeverage": 3, "marginTableId": 3}], "marginTables": [[3, {"description": "", "marginTiers": [{"lowerBound": "0.0", "maxLeverage": 3}]}]], "collateralToken": 0}

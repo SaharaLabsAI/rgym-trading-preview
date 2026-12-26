@@ -1,0 +1,1 @@
+This is your first run, at the period's start. Build, test and install the program as AGENTS.md says ("Your first run: build, test, install"), start its first firing, guard the `debug` line, write your notes, and end the run.

@@ -1,0 +1,1021 @@
+{
+ "format": "ow-hl-lakestore-1",
+ "name": "t-ext",
+ "datasets": {
+  "universe": {
+   "about": "every main-dex perpetual with data in the lake up to the day, delisted ones included: the coin list as of each day",
+   "cadence": "daily",
+   "per_coin": false,
+   "fields": [
+    {
+     "name": "coin",
+     "unit": "",
+     "about": "",
+     "type": "str"
+    },
+    {
+     "name": "first_day",
+     "unit": "date",
+     "about": "the first day the lake has data for the coin",
+     "type": "str"
+    },
+    {
+     "name": "last_trade_day",
+     "unit": "date",
+     "about": "the last day up to this one with a trade; empty before trades start",
+     "type": "str"
+    },
+    {
+     "name": "delisted_at",
+     "unit": "ms",
+     "about": "when the coin was delisted, if on or before this day: the settlement's time, or the end of its last active day (delisted_by)",
+     "type": "ms"
+    },
+    {
+     "name": "delisted_by",
+     "unit": "",
+     "about": "settlement | last_activity",
+     "type": "str"
+    },
+    {
+     "name": "sz_decimals",
+     "unit": "",
+     "about": "as in today's meta (POST /info {\"type\": \"meta\"})",
+     "type": "int"
+    },
+    {
+     "name": "max_leverage",
+     "unit": "",
+     "about": "as in today's meta",
+     "type": "int"
+    }
+   ]
+  },
+  "contexts": {
+   "about": "per-minute market state of a perpetual, as Hyperliquid publishes it; a missing minute is a missing row (see short_days)",
+   "cadence": "daily",
+   "per_coin": true,
+   "fields": [
+    {
+     "name": "time",
+     "unit": "ms",
+     "about": "the minute; the values are the state just before it",
+     "type": "ms"
+    },
+    {
+     "name": "funding",
+     "unit": "rate",
+     "about": "the hourly funding rate the market implies at the time",
+     "type": "dec"
+    },
+    {
+     "name": "open_interest",
+     "unit": "coin",
+     "about": "as Hyperliquid reports it",
+     "type": "dec"
+    },
+    {
+     "name": "prev_day_px",
+     "unit": "USDC",
+     "about": "the price about 24 h earlier",
+     "type": "dec"
+    },
+    {
+     "name": "day_ntl_vlm",
+     "unit": "USDC",
+     "about": "notional volume of the last 24 h",
+     "type": "dec"
+    },
+    {
+     "name": "premium",
+     "unit": "rate",
+     "about": "",
+     "type": "dec"
+    },
+    {
+     "name": "oracle_px",
+     "unit": "USDC",
+     "about": "",
+     "type": "dec"
+    },
+    {
+     "name": "mark_px",
+     "unit": "USDC",
+     "about": "",
+     "type": "dec"
+    },
+    {
+     "name": "mid_px",
+     "unit": "USDC",
+     "about": "",
+     "type": "dec"
+    },
+    {
+     "name": "impact_bid_px",
+     "unit": "USDC",
+     "about": "",
+     "type": "dec"
+    },
+    {
+     "name": "impact_ask_px",
+     "unit": "USDC",
+     "about": "",
+     "type": "dec"
+    }
+   ]
+  },
+  "funding": {
+   "about": "hourly funding settlements of a perpetual, from the lake's first day, or the coin's listing if later",
+   "cadence": "monthly",
+   "per_coin": true,
+   "fields": [
+    {
+     "name": "time",
+     "unit": "ms",
+     "about": "the settlement",
+     "type": "ms"
+    },
+    {
+     "name": "funding_rate",
+     "unit": "rate",
+     "about": "paid by longs to shorts when positive",
+     "type": "dec"
+    },
+    {
+     "name": "premium",
+     "unit": "rate",
+     "about": "",
+     "type": "dec"
+    }
+   ]
+  },
+  "klines_1m": {
+   "about": "1m candles of a main-dex perpetual, built from every trade (see trades), from the coin's first trade in the lake on; a delisted coin's end with the day of its last trade",
+   "cadence": "daily",
+   "per_coin": true,
+   "fields": [
+    {
+     "name": "open_time",
+     "unit": "ms",
+     "about": "the bar's start (UTC)",
+     "type": "ms"
+    },
+    {
+     "name": "open",
+     "unit": "USDC",
+     "about": "the first trade's price; liquidations count in volume but do not set open, high, low or close. A bar without trades opens, closes and spans at the previous close, with zero volume",
+     "type": "dec"
+    },
+    {
+     "name": "high",
+     "unit": "USDC",
+     "about": "",
+     "type": "dec"
+    },
+    {
+     "name": "low",
+     "unit": "USDC",
+     "about": "",
+     "type": "dec"
+    },
+    {
+     "name": "close",
+     "unit": "USDC",
+     "about": "",
+     "type": "dec"
+    },
+    {
+     "name": "volume",
+     "unit": "coin",
+     "about": "size traded",
+     "type": "dec"
+    },
+    {
+     "name": "quote_volume",
+     "unit": "USDC",
+     "about": "the sum of price times size",
+     "type": "dec"
+    },
+    {
+     "name": "trades",
+     "unit": "count",
+     "about": "",
+     "type": "int"
+    },
+    {
+     "name": "taker_buy_volume",
+     "unit": "coin",
+     "about": "size bought by takers",
+     "type": "dec"
+    },
+    {
+     "name": "taker_buy_quote_volume",
+     "unit": "USDC",
+     "about": "",
+     "type": "dec"
+    },
+    {
+     "name": "liq_long_volume",
+     "unit": "coin",
+     "about": "size of liquidated long positions",
+     "type": "dec"
+    },
+    {
+     "name": "liq_short_volume",
+     "unit": "coin",
+     "about": "size of liquidated short positions",
+     "type": "dec"
+    }
+   ]
+  },
+  "klines_5m": {
+   "about": "5m candles of a main-dex perpetual, built from every trade (see trades), from the coin's first trade in the lake on; a delisted coin's end with the day of its last trade",
+   "cadence": "daily",
+   "per_coin": true,
+   "fields": [
+    {
+     "name": "open_time",
+     "unit": "ms",
+     "about": "the bar's start (UTC)",
+     "type": "ms"
+    },
+    {
+     "name": "open",
+     "unit": "USDC",
+     "about": "the first trade's price; liquidations count in volume but do not set open, high, low or close. A bar without trades opens, closes and spans at the previous close, with zero volume",
+     "type": "dec"
+    },
+    {
+     "name": "high",
+     "unit": "USDC",
+     "about": "",
+     "type": "dec"
+    },
+    {
+     "name": "low",
+     "unit": "USDC",
+     "about": "",
+     "type": "dec"
+    },
+    {
+     "name": "close",
+     "unit": "USDC",
+     "about": "",
+     "type": "dec"
+    },
+    {
+     "name": "volume",
+     "unit": "coin",
+     "about": "size traded",
+     "type": "dec"
+    },
+    {
+     "name": "quote_volume",
+     "unit": "USDC",
+     "about": "the sum of price times size",
+     "type": "dec"
+    },
+    {
+     "name": "trades",
+     "unit": "count",
+     "about": "",
+     "type": "int"
+    },
+    {
+     "name": "taker_buy_volume",
+     "unit": "coin",
+     "about": "size bought by takers",
+     "type": "dec"
+    },
+    {
+     "name": "taker_buy_quote_volume",
+     "unit": "USDC",
+     "about": "",
+     "type": "dec"
+    },
+    {
+     "name": "liq_long_volume",
+     "unit": "coin",
+     "about": "size of liquidated long positions",
+     "type": "dec"
+    },
+    {
+     "name": "liq_short_volume",
+     "unit": "coin",
+     "about": "size of liquidated short positions",
+     "type": "dec"
+    }
+   ]
+  },
+  "klines_15m": {
+   "about": "15m candles of a main-dex perpetual, built from every trade (see trades), from the coin's first trade in the lake on; a delisted coin's end with the day of its last trade",
+   "cadence": "monthly",
+   "per_coin": true,
+   "fields": [
+    {
+     "name": "open_time",
+     "unit": "ms",
+     "about": "the bar's start (UTC)",
+     "type": "ms"
+    },
+    {
+     "name": "open",
+     "unit": "USDC",
+     "about": "the first trade's price; liquidations count in volume but do not set open, high, low or close. A bar without trades opens, closes and spans at the previous close, with zero volume",
+     "type": "dec"
+    },
+    {
+     "name": "high",
+     "unit": "USDC",
+     "about": "",
+     "type": "dec"
+    },
+    {
+     "name": "low",
+     "unit": "USDC",
+     "about": "",
+     "type": "dec"
+    },
+    {
+     "name": "close",
+     "unit": "USDC",
+     "about": "",
+     "type": "dec"
+    },
+    {
+     "name": "volume",
+     "unit": "coin",
+     "about": "size traded",
+     "type": "dec"
+    },
+    {
+     "name": "quote_volume",
+     "unit": "USDC",
+     "about": "the sum of price times size",
+     "type": "dec"
+    },
+    {
+     "name": "trades",
+     "unit": "count",
+     "about": "",
+     "type": "int"
+    },
+    {
+     "name": "taker_buy_volume",
+     "unit": "coin",
+     "about": "size bought by takers",
+     "type": "dec"
+    },
+    {
+     "name": "taker_buy_quote_volume",
+     "unit": "USDC",
+     "about": "",
+     "type": "dec"
+    },
+    {
+     "name": "liq_long_volume",
+     "unit": "coin",
+     "about": "size of liquidated long positions",
+     "type": "dec"
+    },
+    {
+     "name": "liq_short_volume",
+     "unit": "coin",
+     "about": "size of liquidated short positions",
+     "type": "dec"
+    }
+   ]
+  },
+  "klines_1h": {
+   "about": "1h candles of a main-dex perpetual, built from every trade (see trades), from the coin's first trade in the lake on; a delisted coin's end with the day of its last trade",
+   "cadence": "monthly",
+   "per_coin": true,
+   "fields": [
+    {
+     "name": "open_time",
+     "unit": "ms",
+     "about": "the bar's start (UTC)",
+     "type": "ms"
+    },
+    {
+     "name": "open",
+     "unit": "USDC",
+     "about": "the first trade's price; liquidations count in volume but do not set open, high, low or close. A bar without trades opens, closes and spans at the previous close, with zero volume",
+     "type": "dec"
+    },
+    {
+     "name": "high",
+     "unit": "USDC",
+     "about": "",
+     "type": "dec"
+    },
+    {
+     "name": "low",
+     "unit": "USDC",
+     "about": "",
+     "type": "dec"
+    },
+    {
+     "name": "close",
+     "unit": "USDC",
+     "about": "",
+     "type": "dec"
+    },
+    {
+     "name": "volume",
+     "unit": "coin",
+     "about": "size traded",
+     "type": "dec"
+    },
+    {
+     "name": "quote_volume",
+     "unit": "USDC",
+     "about": "the sum of price times size",
+     "type": "dec"
+    },
+    {
+     "name": "trades",
+     "unit": "count",
+     "about": "",
+     "type": "int"
+    },
+    {
+     "name": "taker_buy_volume",
+     "unit": "coin",
+     "about": "size bought by takers",
+     "type": "dec"
+    },
+    {
+     "name": "taker_buy_quote_volume",
+     "unit": "USDC",
+     "about": "",
+     "type": "dec"
+    },
+    {
+     "name": "liq_long_volume",
+     "unit": "coin",
+     "about": "size of liquidated long positions",
+     "type": "dec"
+    },
+    {
+     "name": "liq_short_volume",
+     "unit": "coin",
+     "about": "size of liquidated short positions",
+     "type": "dec"
+    }
+   ]
+  },
+  "klines_4h": {
+   "about": "4h candles of a main-dex perpetual, built from every trade (see trades), from the coin's first trade in the lake on; a delisted coin's end with the day of its last trade",
+   "cadence": "monthly",
+   "per_coin": true,
+   "fields": [
+    {
+     "name": "open_time",
+     "unit": "ms",
+     "about": "the bar's start (UTC)",
+     "type": "ms"
+    },
+    {
+     "name": "open",
+     "unit": "USDC",
+     "about": "the first trade's price; liquidations count in volume but do not set open, high, low or close. A bar without trades opens, closes and spans at the previous close, with zero volume",
+     "type": "dec"
+    },
+    {
+     "name": "high",
+     "unit": "USDC",
+     "about": "",
+     "type": "dec"
+    },
+    {
+     "name": "low",
+     "unit": "USDC",
+     "about": "",
+     "type": "dec"
+    },
+    {
+     "name": "close",
+     "unit": "USDC",
+     "about": "",
+     "type": "dec"
+    },
+    {
+     "name": "volume",
+     "unit": "coin",
+     "about": "size traded",
+     "type": "dec"
+    },
+    {
+     "name": "quote_volume",
+     "unit": "USDC",
+     "about": "the sum of price times size",
+     "type": "dec"
+    },
+    {
+     "name": "trades",
+     "unit": "count",
+     "about": "",
+     "type": "int"
+    },
+    {
+     "name": "taker_buy_volume",
+     "unit": "coin",
+     "about": "size bought by takers",
+     "type": "dec"
+    },
+    {
+     "name": "taker_buy_quote_volume",
+     "unit": "USDC",
+     "about": "",
+     "type": "dec"
+    },
+    {
+     "name": "liq_long_volume",
+     "unit": "coin",
+     "about": "size of liquidated long positions",
+     "type": "dec"
+    },
+    {
+     "name": "liq_short_volume",
+     "unit": "coin",
+     "about": "size of liquidated short positions",
+     "type": "dec"
+    }
+   ]
+  },
+  "klines_1d": {
+   "about": "1d candles of a main-dex perpetual, built from every trade (see trades), from the coin's first trade in the lake on; a delisted coin's end with the day of its last trade",
+   "cadence": "monthly",
+   "per_coin": true,
+   "fields": [
+    {
+     "name": "open_time",
+     "unit": "ms",
+     "about": "the bar's start (UTC)",
+     "type": "ms"
+    },
+    {
+     "name": "open",
+     "unit": "USDC",
+     "about": "the first trade's price; liquidations count in volume but do not set open, high, low or close. A bar without trades opens, closes and spans at the previous close, with zero volume",
+     "type": "dec"
+    },
+    {
+     "name": "high",
+     "unit": "USDC",
+     "about": "",
+     "type": "dec"
+    },
+    {
+     "name": "low",
+     "unit": "USDC",
+     "about": "",
+     "type": "dec"
+    },
+    {
+     "name": "close",
+     "unit": "USDC",
+     "about": "",
+     "type": "dec"
+    },
+    {
+     "name": "volume",
+     "unit": "coin",
+     "about": "size traded",
+     "type": "dec"
+    },
+    {
+     "name": "quote_volume",
+     "unit": "USDC",
+     "about": "the sum of price times size",
+     "type": "dec"
+    },
+    {
+     "name": "trades",
+     "unit": "count",
+     "about": "",
+     "type": "int"
+    },
+    {
+     "name": "taker_buy_volume",
+     "unit": "coin",
+     "about": "size bought by takers",
+     "type": "dec"
+    },
+    {
+     "name": "taker_buy_quote_volume",
+     "unit": "USDC",
+     "about": "",
+     "type": "dec"
+    },
+    {
+     "name": "liq_long_volume",
+     "unit": "coin",
+     "about": "size of liquidated long positions",
+     "type": "dec"
+    },
+    {
+     "name": "liq_short_volume",
+     "unit": "coin",
+     "about": "size of liquidated short positions",
+     "type": "dec"
+    }
+   ]
+  },
+  "trades": {
+   "about": "every trade of a perpetual, without addresses, in the exchange's order",
+   "cadence": "daily",
+   "per_coin": true,
+   "fields": [
+    {
+     "name": "time",
+     "unit": "ms",
+     "about": "",
+     "type": "ms"
+    },
+    {
+     "name": "px",
+     "unit": "USDC",
+     "about": "",
+     "type": "dec"
+    },
+    {
+     "name": "sz",
+     "unit": "coin",
+     "about": "",
+     "type": "dec"
+    },
+    {
+     "name": "side",
+     "unit": "",
+     "about": "B: the taker bought; A: the taker sold",
+     "type": "str"
+    },
+    {
+     "name": "tid",
+     "unit": "",
+     "about": "Hyperliquid's trade id; empty where the source has none",
+     "type": "int"
+    },
+    {
+     "name": "liquidation",
+     "unit": "",
+     "about": "0, or the liquidation's method (market, backstop); empty where unknown",
+     "type": "str"
+    },
+    {
+     "name": "twap",
+     "unit": "",
+     "about": "1 if the taker order was a TWAP slice, else 0; empty where unknown",
+     "type": "int"
+    },
+    {
+     "name": "builder",
+     "unit": "",
+     "about": "1 if the taker order carried a builder code, else 0; empty where unknown",
+     "type": "int"
+    }
+   ]
+  },
+  "positioning": {
+   "about": "who holds a perpetual, hourly, from the positions each funding settlement pays: aggregates only",
+   "cadence": "monthly",
+   "per_coin": true,
+   "fields": [
+    {
+     "name": "time",
+     "unit": "ms",
+     "about": "the hour of the settlement",
+     "type": "ms"
+    },
+    {
+     "name": "long_oi",
+     "unit": "coin",
+     "about": "sum of long positions",
+     "type": "dec"
+    },
+    {
+     "name": "short_oi",
+     "unit": "coin",
+     "about": "sum of short positions",
+     "type": "dec"
+    },
+    {
+     "name": "long_accounts",
+     "unit": "count",
+     "about": "",
+     "type": "int"
+    },
+    {
+     "name": "short_accounts",
+     "unit": "count",
+     "about": "",
+     "type": "int"
+    },
+    {
+     "name": "top10_share",
+     "unit": "",
+     "about": "share of long plus short size held by the 10 largest accounts",
+     "type": "dec"
+    },
+    {
+     "name": "top100_share",
+     "unit": "",
+     "about": "the same for the 100 largest",
+     "type": "dec"
+    },
+    {
+     "name": "hhi",
+     "unit": "",
+     "about": "Herfindahl index of the accounts' shares of long plus short size, 0 to 1",
+     "type": "dec"
+    },
+    {
+     "name": "hlp_net",
+     "unit": "coin",
+     "about": "net position of the Hyperliquidity Provider vault and its sub-vaults",
+     "type": "dec"
+    }
+   ]
+  },
+  "contexts_1h": {
+   "about": "hourly summary of contexts, the per-minute market state of a perpetual: one row per coin and hour with at least one minute row",
+   "cadence": "monthly",
+   "per_coin": true,
+   "fields": [
+    {
+     "name": "time",
+     "unit": "ms",
+     "about": "the hour's start (UTC)",
+     "type": "ms"
+    },
+    {
+     "name": "mid_px_open",
+     "unit": "USDC",
+     "about": "the first mid price of the hour",
+     "type": "dec"
+    },
+    {
+     "name": "mid_px_high",
+     "unit": "USDC",
+     "about": "the highest mid price of the hour",
+     "type": "dec"
+    },
+    {
+     "name": "mid_px_low",
+     "unit": "USDC",
+     "about": "the lowest mid price of the hour",
+     "type": "dec"
+    },
+    {
+     "name": "mid_px_close",
+     "unit": "USDC",
+     "about": "the last mid price of the hour",
+     "type": "dec"
+    },
+    {
+     "name": "mark_px_open",
+     "unit": "USDC",
+     "about": "the first mark price of the hour",
+     "type": "dec"
+    },
+    {
+     "name": "mark_px_high",
+     "unit": "USDC",
+     "about": "the highest mark price of the hour",
+     "type": "dec"
+    },
+    {
+     "name": "mark_px_low",
+     "unit": "USDC",
+     "about": "the lowest mark price of the hour",
+     "type": "dec"
+    },
+    {
+     "name": "mark_px_close",
+     "unit": "USDC",
+     "about": "the last mark price of the hour",
+     "type": "dec"
+    },
+    {
+     "name": "oracle_px_open",
+     "unit": "USDC",
+     "about": "the first oracle price of the hour",
+     "type": "dec"
+    },
+    {
+     "name": "oracle_px_high",
+     "unit": "USDC",
+     "about": "the highest oracle price of the hour",
+     "type": "dec"
+    },
+    {
+     "name": "oracle_px_low",
+     "unit": "USDC",
+     "about": "the lowest oracle price of the hour",
+     "type": "dec"
+    },
+    {
+     "name": "oracle_px_close",
+     "unit": "USDC",
+     "about": "the last oracle price of the hour",
+     "type": "dec"
+    },
+    {
+     "name": "open_interest",
+     "unit": "coin",
+     "about": "the last open interest of the hour",
+     "type": "dec"
+    },
+    {
+     "name": "day_ntl_vlm",
+     "unit": "USDC",
+     "about": "the last 24-hour notional volume of the hour",
+     "type": "dec"
+    },
+    {
+     "name": "prev_day_px",
+     "unit": "USDC",
+     "about": "the last price about 24 h earlier of the hour",
+     "type": "dec"
+    },
+    {
+     "name": "premium",
+     "unit": "rate",
+     "about": "the last premium of the hour",
+     "type": "dec"
+    },
+    {
+     "name": "funding",
+     "unit": "rate",
+     "about": "the last hourly funding rate the market implies of the hour",
+     "type": "dec"
+    },
+    {
+     "name": "impact_bid_px",
+     "unit": "USDC",
+     "about": "the last impact bid price of the hour",
+     "type": "dec"
+    },
+    {
+     "name": "impact_ask_px",
+     "unit": "USDC",
+     "about": "the last impact ask price of the hour",
+     "type": "dec"
+    },
+    {
+     "name": "funding_mean",
+     "unit": "rate",
+     "about": "the mean of the hour's minute funding rates",
+     "type": "dec"
+    },
+    {
+     "name": "minutes",
+     "unit": "count",
+     "about": "the number of minutes with a row in the hour",
+     "type": "int"
+    }
+   ]
+  },
+  "contexts_1d": {
+   "about": "daily (UTC) summary of contexts, the per-minute market state of a perpetual: one row per coin and day with at least one minute row",
+   "cadence": "monthly",
+   "per_coin": true,
+   "fields": [
+    {
+     "name": "time",
+     "unit": "ms",
+     "about": "the day's start (UTC)",
+     "type": "ms"
+    },
+    {
+     "name": "mid_px_open",
+     "unit": "USDC",
+     "about": "the first mid price of the day",
+     "type": "dec"
+    },
+    {
+     "name": "mid_px_high",
+     "unit": "USDC",
+     "about": "the highest mid price of the day",
+     "type": "dec"
+    },
+    {
+     "name": "mid_px_low",
+     "unit": "USDC",
+     "about": "the lowest mid price of the day",
+     "type": "dec"
+    },
+    {
+     "name": "mid_px_close",
+     "unit": "USDC",
+     "about": "the last mid price of the day",
+     "type": "dec"
+    },
+    {
+     "name": "mark_px_open",
+     "unit": "USDC",
+     "about": "the first mark price of the day",
+     "type": "dec"
+    },
+    {
+     "name": "mark_px_high",
+     "unit": "USDC",
+     "about": "the highest mark price of the day",
+     "type": "dec"
+    },
+    {
+     "name": "mark_px_low",
+     "unit": "USDC",
+     "about": "the lowest mark price of the day",
+     "type": "dec"
+    },
+    {
+     "name": "mark_px_close",
+     "unit": "USDC",
+     "about": "the last mark price of the day",
+     "type": "dec"
+    },
+    {
+     "name": "oracle_px_open",
+     "unit": "USDC",
+     "about": "the first oracle price of the day",
+     "type": "dec"
+    },
+    {
+     "name": "oracle_px_high",
+     "unit": "USDC",
+     "about": "the highest oracle price of the day",
+     "type": "dec"
+    },
+    {
+     "name": "oracle_px_low",
+     "unit": "USDC",
+     "about": "the lowest oracle price of the day",
+     "type": "dec"
+    },
+    {
+     "name": "oracle_px_close",
+     "unit": "USDC",
+     "about": "the last oracle price of the day",
+     "type": "dec"
+    },
+    {
+     "name": "open_interest",
+     "unit": "coin",
+     "about": "the last open interest of the day",
+     "type": "dec"
+    },
+    {
+     "name": "day_ntl_vlm",
+     "unit": "USDC",
+     "about": "the last 24-hour notional volume of the day",
+     "type": "dec"
+    },
+    {
+     "name": "prev_day_px",
+     "unit": "USDC",
+     "about": "the last price about 24 h earlier of the day",
+     "type": "dec"
+    },
+    {
+     "name": "premium",
+     "unit": "rate",
+     "about": "the last premium of the day",
+     "type": "dec"
+    },
+    {
+     "name": "funding",
+     "unit": "rate",
+     "about": "the last hourly funding rate the market implies of the day",
+     "type": "dec"
+    },
+    {
+     "name": "impact_bid_px",
+     "unit": "USDC",
+     "about": "the last impact bid price of the day",
+     "type": "dec"
+    },
+    {
+     "name": "impact_ask_px",
+     "unit": "USDC",
+     "about": "the last impact ask price of the day",
+     "type": "dec"
+    },
+    {
+     "name": "funding_mean",
+     "unit": "rate",
+     "about": "the mean of the day's minute funding rates",
+     "type": "dec"
+    },
+    {
+     "name": "minutes",
+     "unit": "count",
+     "about": "the number of minutes with a row in the day",
+     "type": "int"
+    }
+   ]
+  }
+ }
+}

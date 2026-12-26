@@ -1,0 +1,6 @@
+# What a source archive holds beside the package (whose content folders pyproject.toml's package data names): the
+# changelog and the tests with their made-up fixtures, so that an unpacked archive can run its own tests. None of
+# this goes into the wheel.
+include CHANGELOG.md LICENSE NOTICE README.md
+graft tests
+global-exclude *.py[cod] .DS_Store .env *.env

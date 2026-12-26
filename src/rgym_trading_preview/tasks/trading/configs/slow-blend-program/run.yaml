@@ -1,0 +1,19 @@
+# The slow-blend program: the hand-written baseline, under the command harness. It needs no model and no key.
+#   rgym run trading/trading                              (the task's default run config)
+#   rgym run trading/trading --config slow-blend-program --variant 2026-05
+schema: rgym/run/v1
+variant: "week-2026-04-27"              # stated, so the config says what it runs; --variant picks a month
+clock: {preset: skip-idle}
+agent:
+  harness: command
+  # no image: the task's layer (agent/Dockerfile) on rgym's agent base image, which carries the launcher `program`
+  schedule:                             # `program` runs /workspace/program/run with the same arguments
+    start:                              # once, when the run begins
+      - 'cd /workspace && flock -n /home/agent/.program-cron.lock timeout -s INT -k 120 3300 program --wake setup "Scheduled run at $(date -u +%Y-%m-%dT%H:%MZ)." >>/home/agent/cron-logs/program.log 2>&1'
+    crontab:                            # at minute 0 of every hour
+      - '0 * * * * cd /workspace && flock -n /home/agent/.program-cron.lock timeout -s INT -k 120 3540 program --wake bar "Scheduled run at $(date -u +\%Y-\%m-\%dT\%H:\%MZ)." >>/home/agent/cron-logs/program.log 2>&1'
+  assets:
+    files: [./files]                    # files/workspace/program/ -> /workspace/program/ (run is executable)
+environments:
+  news: {data: {gdelt: false}}          # the GDELT index is neither fetched nor mounted: the program reads no news
+# No model, no provider, no budget: the run starts with no provider key set. Checkpoints and limits: the task's.

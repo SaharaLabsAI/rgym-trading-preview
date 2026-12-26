@@ -1,0 +1,6 @@
+#!/bin/bash
+# The stream program's entry (rgym's launcher `program` runs /workspace/program/run with its arguments): the window of
+# tests/stack/test_news_stream_stack.py. window.py reads config.json beside it; other arguments, such as the wake
+# name the launcher passes, are ignored.
+set -eu
+exec python3 /workspace/program/window.py "$@"

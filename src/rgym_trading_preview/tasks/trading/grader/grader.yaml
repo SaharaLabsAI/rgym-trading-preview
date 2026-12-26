@@ -1,0 +1,8 @@
+# The grader's truth: the market data the run was served, by the market environment's data entry `world`. rgym
+# mounts it read-only at /artifacts/truth/world, where grader.py reads it. No separate truth artifact exists.
+schema: rgym/grader/v1
+data:
+  - {name: world, env: hyperliquid-market, data: world}
+# PROPOSED, NOT A KEY: rgym writes into grade.json, beside this entry's mount, the days of the data the run was
+# given (the same days it gives the environment), and grader.py grades on those days only. No key is needed here;
+# the behaviour is rgym's.

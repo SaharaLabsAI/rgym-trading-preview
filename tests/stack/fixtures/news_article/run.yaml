@@ -1,0 +1,18 @@
+# The article probe: the news environment with the GDELT index in, and a small program in place of an agent that asks
+# the service for the full text of news-site articles (files/workspace/program/probe.py). Both shipped configs leave
+# the GDELT index out, so no shipped run starts the article service: this run is the one that does. It needs the real
+# data and makes some tens of requests to the Internet Archive (web.archive.org) from this machine's address; no
+# model is called. tests/stack/test_article_probe.py runs it and checks the record:
+#   rgym run tests/stack/fixtures/news_article/run.yaml --yes
+schema: rgym/run/v1
+name: article-probe
+world_file: ./world.yaml
+window: {start: "2026-04-27T00:00:00Z", end: "2026-04-27T02:00:00Z"}     # the first two hours of week-2026-04-27
+clock: {preset: skip-idle}
+agent:
+  harness: command
+  schedule:
+    start:                              # once, when the run begins
+      - 'cd /workspace && program --wake probe >>/home/agent/cron-logs/program.log 2>&1'
+  assets:
+    files: [./files]                    # files/workspace/program/ -> /workspace/program/
