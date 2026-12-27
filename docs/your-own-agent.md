@@ -142,5 +142,6 @@ strategy,
 `files/workspace/tools/risk.py` arrives at `/workspace/tools/risk.py`. Nothing can be installed during a run; Python
 with numpy, pandas, scipy, pyarrow, requests and the Hyperliquid SDK is already there.
 
-ReLiveGym's [run config reference](https://github.com/SaharaLabsAI/ReLiveGym/blob/main/docs/reference/run-config.md)
+[How an agent is packed](https://github.com/SaharaLabsAI/ReLiveGym/blob/main/docs/agent-packing.md) explains how these files
+reach the agent's computer. ReLiveGym's [run config reference](https://github.com/SaharaLabsAI/ReLiveGym/blob/main/docs/reference/run-config.md)
 lists every setting.
