@@ -1,8 +1,9 @@
 """Rules every file of the repository keeps, checked over the whole tree, compressed fixtures included.
 
-- **No figure with a percent sign in the public texts** (every README.md, CHANGELOG.md, NOTICE and the dataset
-  cards): no return of any strategy is published, in any unit. Four phrases state the rules of the account and of
-  the baseline and are allowed as whole phrases; a bare number with a percent sign is not.
+- **No figure with a percent sign in the public texts** (every README.md, CHANGELOG.md, CONTRIBUTING.md, NOTICE,
+  the guides under docs/ and the dataset cards): no return of any strategy is published, in any unit. Four phrases
+  state the rules of the account and of the baseline and are allowed as whole phrases; a bare number with a percent
+  sign is not.
 - **Exactly five host names** of the form `<name>.internal`: the services an agent reaches inside a run.
 - **Nothing of a maintainer's machine:** no home folder path and no access token.
 
@@ -15,7 +16,7 @@ import pytest
 
 from repo_files import files, text_of
 
-PUBLIC = re.compile(r"(^|/)(README\.md|CHANGELOG\.md|NOTICE)$|(^|/)datasets/cards/")
+PUBLIC = re.compile(r"(^|/)(README\.md|CHANGELOG\.md|CONTRIBUTING\.md|NOTICE)$|(^|/)datasets/cards/|^docs/.*\.md$")
 ALLOWED_PHRASES = (
     "expected volatility of 10 % a year",       # the baseline's volatility target
     "taker fee of 0.045 %",                     # the paper account's fees

@@ -1,10 +1,10 @@
 # slow-blend-program
 
-The trading task's baseline as a hand-written program. It needs no model and no API key, and it is what
-`rgym run trading/trading` runs.
+The slow blend, a simple weekly strategy, as a finished Python program. It needs no model and no API key, and it is what
+`rgym run trading/trading` runs. Use it as a first example and as a baseline for your own agent.
 
 ```
-rgym build --task trading/trading --harness command        # once: the images this config's runs use
+rgym build --task trading/trading --harness command
 rgym run trading/trading                                   # this config, on the default variant
 rgym run trading/trading --config slow-blend-program --variant 2026-05
 ```
@@ -26,8 +26,8 @@ The slow blend without funding carry:
   drifts from its target by 10 USDC or more after a part fill or a refused order is traded back to it. Nothing is
   closed at the window's end: the grader values what is open.
 
-**How it was chosen.** The rule was picked after backtests on data through 2026-05-31. A result on a window before
-June 2026 is therefore not out of sample; data from June 2026 on was not used to pick it.
+**How it was chosen.** The rule was picked after backtests on data up to 31 May 2026. Results before June 2026 are
+therefore not a fair test of it.
 
 **Its data.** The bars are built from the data lake's per-minute market contexts (four columns: the time, the mid
 and mark prices, the 24-hour notional volume), 100 days of them before each decision. The lake holds them
@@ -45,12 +45,9 @@ decision, Sunday's last row comes from the info API's `metaAndAssetCtxs`. It rea
   while one is still running. Each run makes the latest decision if it is not made yet, or mends positions, and on
   Sundays prepares Monday's market so that Monday's run only reads it.
 - **Data left out:** the GDELT index; the program reads no news.
-- **Preset:** `skip-idle`, stated in `run.yaml`, as in every config of this task.
 
 ## Its record
 
 - `/workspace/program/state/decisions.jsonl`: each decision and each mend that sent orders, with the weights.
 - `/workspace/program/state/state.json`: the decision in force, its bar, weights and sizes.
 - `/home/agent/cron-logs/program.log`: what each start printed.
-
-This README gives no result of any run of the program.

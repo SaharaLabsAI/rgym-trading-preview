@@ -13,7 +13,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "rgym-trading-preview"
 dynamic = ["version"]
-description = "A trading world for rgym: a Hyperliquid market environment, a news environment and a paper-trading task"
+description = "A ReLiveGym environment for long-lived trading agents: past months of the Hyperliquid exchange on paper"
 readme = "README.md"
 requires-python = ">=3.12"
 # The licence of this repository's code and text. The data the package downloads keeps its sources' terms (NOTICE and

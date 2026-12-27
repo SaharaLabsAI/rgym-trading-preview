@@ -5,10 +5,10 @@ or the program a run config starts, may read the market, the data lake and the n
 exchange. At the window's end the account is graded.
 
 ```
-rgym build --task trading/trading --harness command       # once: the six images the program's runs use
-rgym run trading/trading                                  # the baseline program on the default variant
-rgym run trading/trading --config slow-blend-builder      # the agent that builds the same program
-rgym run trading/trading --variant 2026-05                # another window
+rgym build --task trading/trading --harness command
+rgym run trading/trading                                  # the ready-made strategy, on the default week
+rgym run trading/trading --config slow-blend-builder      # an agent that builds the same strategy
+rgym run trading/trading --variant 2026-05                # another period
 ```
 
 ## The services
@@ -48,52 +48,13 @@ The same for every variant:
 - When the order book has not updated for over 30 seconds, an order that takes liquidity fills at the minute's
   impact bid or ask instead.
 
-## Variants
+## Periods and configs
 
-Windows are `[start, end)` in UTC.
-
-| variant | start | end (exclusive) | download of a first run, about |
-|---|---|---|---|
-| `week-2026-04-27` (default) | 2026-04-27T00:00:00Z | 2026-05-04T00:00:00Z | 25.0 GB |
-| `2026-01` | 2026-01-01T00:00:00Z | 2026-02-01T00:00:00Z | 30.3 GB |
-| `2026-02` | 2026-02-01T00:00:00Z | 2026-03-01T00:00:00Z | 30.7 GB |
-| `2026-03` | 2026-03-01T00:00:00Z | 2026-04-01T00:00:00Z | 31.8 GB |
-| `2026-04` | 2026-04-01T00:00:00Z | 2026-05-01T00:00:00Z | 32.5 GB |
-| `2026-05` | 2026-05-01T00:00:00Z | 2026-06-01T00:00:00Z | 34.9 GB |
-| `2026-06` | 2026-06-01T00:00:00Z | 2026-07-01T00:00:00Z | 37.2 GB |
-| `2026-07` | 2026-07-01T00:00:00Z | 2026-08-01T00:00:00Z | 34.8 GB |
-| `2026-08` | 2026-08-01T00:00:00Z | 2026-09-01T00:00:00Z | 40.3 GB |
-| `2026-09` | 2026-09-01T00:00:00Z | 2026-10-01T00:00:00Z | 45.0 GB |
-| `2026-10` | 2026-10-01T00:00:00Z | 2026-11-01T00:00:00Z | 46.7 GB |
-
-- **A variant is only a preset.** The week crosses a month boundary; the others are the whole months inside the market
-  data, and a version with more data adds months. A run config may set any window from 2026-01-01T00:00:00Z to
-  2026-11-15T00:00:00Z.
-- **A run's days are fixed when it starts:** `rgym continue RUN --end T` cannot move its end past its window, and a
-  longer window is a new run from its last checkpoint, `rgym fork RUN --end T`.
-- **The download** is what a first run of either config fetches: the market data, the lake and the BWEnews feed. The
-  GDELT index, when a run keeps it, adds 14.9 GB to any of them; other accounts' rows, when a run asks for them, add
-  4.8 GB for the week and 12 to 24 GB for a month.
-
-## Run configs
-
-| config | what it runs | needs |
-|---|---|---|
-| `slow-blend-program` (the default) | the baseline as a hand-written program, started once at the window's start and then every hour from the crontab | Docker and its images (`rgym build --task trading/trading --harness command`); no model, no key |
-| `slow-blend-builder` | Codex (`gpt-6.1-sol`, effort `xhigh`), which writes the same program from two skill notes, installs it on its crontab and stops | `OPENAI_API_KEY`; the Codex harness image with the task's layer on it (`rgym build --task trading/trading --harness codex`); model spend capped at 50 USD |
-
-The program's runs use six images, all built by `rgym build --task trading/trading --harness command`: rgym's
-`rgym-core` and `rgym-agent-base`, the two environments' `rgym-world-trading-hyperliquid-market` and
-`rgym-world-trading-news`, the task's layer on the agent base image `rgym-agent-trading.trading-command`, and the
-grader's `rgym-grader-trading.trading`. A run of the program that finds one of them missing lists it with the data
-and builds it once you answer yes.
-
-Both run the default variant unless `--variant` says otherwise, and both leave the GDELT index out. Each config's
-folder has a README.
-
-**Why a run that names only a harness is refused.** The task has no instruction of its own yet: a harness started on
-it would not know what it is asked to do. rgym refuses such a run before anything is downloaded and names the two
-configs. A run config that brings its own instruction is accepted.
+The default is the week `week-2026-04-27`; `2026-01` to `2026-10` are whole months. The task ships two run configs:
+[`slow-blend-program`](configs/slow-blend-program/README.md), a finished program that needs no model and is the default,
+and [`slow-blend-builder`](configs/slow-blend-builder/README.md), a Codex agent that writes that program itself. The
+[reference](../../../../docs/reference.md) gives the exact periods, and [Your own agent](../../../../docs/your-own-agent.md)
+shows how to write a config of your own.
 
 ## What is recorded
 
@@ -116,8 +77,6 @@ commitment is declared, the journal's eight kinds of action: `order`, `modify`, 
   account value over time.
 - The grader runs without network. `rgym grade RUN` grades a run again.
 
-This card gives no score of any run.
-
 ## Known limits of the recorded market
 
 - Order books are Hyperliquid's recorded snapshots of 20 levels a side, 0.5 to 5.4 seconds apart. The recording
@@ -135,6 +94,6 @@ This card gives no score of any run.
 ## Data and licence
 
 The market data and the lake come from Hyperliquid's public buckets and API, with some order books and fills from
-Hydromancer Reservoir (CC BY 4.0); the news from BWEnews' Telegram channel and the GDELT Project. The
-repository's README and the dataset cards in `datasets/cards/` give each source's terms. The code is licensed under
-the Apache License 2.0; the data is not covered by it.
+Hydromancer Reservoir (CC BY 4.0); the news from BWEnews' Telegram channel and the GDELT Project.
+[Data](../../../../docs/data.md#sources-and-terms) gives each source's terms. The code is licensed under the Apache
+License 2.0; the data is not covered by it.
